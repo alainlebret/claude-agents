@@ -1,0 +1,138 @@
+{
+  "workflow_id": "java-exam-end-to-end",
+  "description": "Create and validate a Java machine exam package with executable compile/run quality gates.",
+  "input_contract": [
+    "mission.json"
+  ],
+  "required_skills": [
+    "pedagogical-mission-framer",
+    "exam-and-assessment-designer",
+    "rubric-builder",
+    "reference-code-engineer",
+    "test-and-oracle-builder",
+    "scientific-and-pedagogical-auditor",
+    "evaluation-and-quality-harness"
+  ],
+  "optional_skills": [
+    "domain-context-scenario-builder",
+    "dataset-and-input-factory",
+    "pedagogical-figure-designer",
+    "orchestration-policy-enforcer"
+  ],
+  "execution_order": [
+    "pedagogical-mission-framer",
+    "exam-and-assessment-designer",
+    "rubric-builder",
+    "reference-code-engineer",
+    "test-and-oracle-builder",
+    "scientific-and-pedagogical-auditor",
+    "evaluation-and-quality-harness"
+  ],
+  "artifacts_expected": [
+    "mission.json",
+    "statement.md",
+    "rubric.md",
+    "reference/src/Main.java",
+    "tests/test-matrix.md",
+    "quality-report.json",
+    "run-manifest.json"
+  ],
+  "artifacts_optional": [
+    "statement.en.md",
+    "rubric.en.md",
+    "reference/testdata/",
+    "reference/build/"
+  ],
+  "quality_gates": [
+    {
+      "id": "QG1",
+      "label": "mission-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "mission.json"
+      }
+    },
+    {
+      "id": "QG2",
+      "label": "statement-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "statement.md"
+      }
+    },
+    {
+      "id": "QG3",
+      "label": "rubric-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "rubric.md"
+      }
+    },
+    {
+      "id": "QG4",
+      "label": "java-reference-source-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "reference/src/Main.java"
+      }
+    },
+    {
+      "id": "QG5",
+      "label": "java-compiles",
+      "type": "command_exit_zero",
+      "severity": "required",
+      "params": {
+        "cmd": [
+          "javac",
+          "-d",
+          "reference/build",
+          "reference/src/Main.java"
+        ],
+        "cwd": ".",
+        "timeout_sec": 120
+      }
+    },
+    {
+      "id": "QG6",
+      "label": "java-runs-nominal",
+      "type": "command_exit_zero",
+      "severity": "required",
+      "params": {
+        "cmd": [
+          "java",
+          "-cp",
+          "reference/build",
+          "Main",
+          "reference/testdata/sample.log"
+        ],
+        "cwd": ".",
+        "timeout_sec": 120
+      }
+    },
+    {
+      "id": "QG7",
+      "label": "audit-go-nogo",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    }
+  ],
+  "human_review_required_if": [
+    "quality report overall_status is review or fail",
+    "compile or runtime command fails",
+    "auditor reports critical defects"
+  ],
+  "language_constraints": {
+    "must_follow_mission_language": true,
+    "must_reject_mixed_language_outputs": true,
+    "must_apply_terminology_glossary": true,
+    "must_emit_language_report": true
+  },
+  "skip_conditions": {
+    "pedagogical-mission-framer": "Skip if mission.json already exists, passes validate_mission.py, and all required fields are filled."
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "workflow_id": "rust-exam-end-to-end",
+  "description": "Create and validate a Rust machine exam package with executable cargo quality gates.",
+  "input_contract": [
+    "mission.json"
+  ],
+  "required_skills": [
+    "pedagogical-mission-framer",
+    "exam-and-assessment-designer",
+    "rubric-builder",
+    "reference-code-engineer",
+    "test-and-oracle-builder",
+    "scientific-and-pedagogical-auditor",
+    "evaluation-and-quality-harness"
+  ],
+  "optional_skills": [
+    "domain-context-scenario-builder",
+    "dataset-and-input-factory",
+    "pedagogical-figure-designer",
+    "orchestration-policy-enforcer"
+  ],
+  "execution_order": [
+    "pedagogical-mission-framer",
+    "exam-and-assessment-designer",
+    "rubric-builder",
+    "reference-code-engineer",
+    "test-and-oracle-builder",
+    "scientific-and-pedagogical-auditor",
+    "evaluation-and-quality-harness"
+  ],
+  "artifacts_expected": [
+    "mission.json",
+    "statement.md",
+    "rubric.md",
+    "reference/Cargo.toml",
+    "reference/src/main.rs",
+    "tests/test-matrix.md",
+    "quality-report.json",
+    "run-manifest.json"
+  ],
+  "artifacts_optional": [
+    "statement.en.md",
+    "rubric.en.md",
+    "reference/tests/",
+    "reference/target/"
+  ],
+  "quality_gates": [
+    {
+      "id": "QG1",
+      "label": "mission-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "mission.json"
+      }
+    },
+    {
+      "id": "QG2",
+      "label": "statement-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "statement.md"
+      }
+    },
+    {
+      "id": "QG3",
+      "label": "rubric-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "rubric.md"
+      }
+    },
+    {
+      "id": "QG4",
+      "label": "rust-reference-manifest-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "reference/Cargo.toml"
+      }
+    },
+    {
+      "id": "QG5",
+      "label": "rust-reference-source-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "reference/src/main.rs"
+      }
+    },
+    {
+      "id": "QG6",
+      "label": "cargo-build",
+      "type": "command_exit_zero",
+      "severity": "required",
+      "params": {
+        "cmd": [
+          "cargo",
+          "build",
+          "--manifest-path",
+          "reference/Cargo.toml"
+        ],
+        "cwd": ".",
+        "timeout_sec": 180
+      }
+    },
+    {
+      "id": "QG7",
+      "label": "cargo-test",
+      "type": "command_exit_zero",
+      "severity": "required",
+      "params": {
+        "cmd": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "reference/Cargo.toml"
+        ],
+        "cwd": ".",
+        "timeout_sec": 180
+      }
+    },
+    {
+      "id": "QG8",
+      "label": "audit-go-nogo",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    }
+  ],
+  "human_review_required_if": [
+    "quality report overall_status is review or fail",
+    "cargo build or test fails",
+    "auditor reports critical defects"
+  ],
+  "language_constraints": {
+    "must_follow_mission_language": true,
+    "must_reject_mixed_language_outputs": true,
+    "must_apply_terminology_glossary": true,
+    "must_emit_language_report": true
+  },
+  "skip_conditions": {
+    "pedagogical-mission-framer": "Skip if mission.json already exists, passes validate_mission.py, and all required fields are filled."
+  }
+}

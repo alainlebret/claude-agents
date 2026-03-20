@@ -1,0 +1,11 @@
+{
+  "title": "Java OOP mini-project: inventory management",
+  "level": "L3",
+  "format": "project",
+  "learning_objectives": [
+    "Model entities with classes and encapsulation",
+    "Use collections and sorting",
+    "Separate domain logic from console I/O",
+    "Write basic automated tests"
+  ]
+}

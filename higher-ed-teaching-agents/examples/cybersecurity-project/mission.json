@@ -1,0 +1,12 @@
+{
+  "title": "Cybersecurity mini-project: log triage and IOC extraction",
+  "level": "M1",
+  "format": "project",
+  "learning_objectives": [
+    "Parse security logs",
+    "Extract indicators of compromise",
+    "Assign alert severity",
+    "Produce an analyst-facing summary"
+  ],
+  "domain": "cybersecurity"
+}

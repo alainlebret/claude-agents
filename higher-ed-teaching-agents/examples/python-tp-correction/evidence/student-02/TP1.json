@@ -1,0 +1,112 @@
+{
+  "student_id": "student-02",
+  "milestone": "TP1",
+  "source_path": "submissions/student-02",
+  "resolved_path": "submissions/student-02",
+  "is_symlink": false,
+  "expected_files": [
+    "student_solution.py"
+  ],
+  "detected_files": [
+    "student_solution.py"
+  ],
+  "missing_files": [],
+  "unexpected_files": [],
+  "build_strategy": {
+    "raw_build_attempted": true,
+    "raw_build_success": true,
+    "repairs_applied": []
+  },
+  "interface_checks": {
+    "checked": true,
+    "status": "ok",
+    "notes": [
+      "Required functions detected."
+    ]
+  },
+  "tests": [
+    {
+      "id": "T1",
+      "label": "module import",
+      "status": "passed",
+      "notes": ""
+    }
+  ],
+  "static_analysis": {
+    "performed": true,
+    "strengths": [
+      "Core parsing logic present"
+    ],
+    "major_defects": [
+      "See criteria deductions"
+    ],
+    "robustness_notes": [],
+    "code_quality_notes": [
+      "Adequate for level"
+    ]
+  },
+  "criteria_scores": [
+    {
+      "criterion_id": "R1",
+      "label": "files and required functions present",
+      "points_max": 2,
+      "points_awarded": 2,
+      "justification": "See tests and static analysis notes."
+    },
+    {
+      "criterion_id": "R2",
+      "label": "parse_line correctness",
+      "points_max": 4,
+      "points_awarded": 3,
+      "justification": "See tests and static analysis notes."
+    },
+    {
+      "criterion_id": "R3",
+      "label": "count_levels correctness",
+      "points_max": 4,
+      "points_awarded": 3,
+      "justification": "See tests and static analysis notes."
+    },
+    {
+      "criterion_id": "R4",
+      "label": "render_report ordering and formatting",
+      "points_max": 3,
+      "points_awarded": 1,
+      "justification": "See tests and static analysis notes."
+    },
+    {
+      "criterion_id": "R5",
+      "label": "malformed lines handled correctly",
+      "points_max": 2,
+      "points_awarded": 1,
+      "justification": "See tests and static analysis notes."
+    },
+    {
+      "criterion_id": "R6",
+      "label": "tests or self-checks included by student",
+      "points_max": 2,
+      "points_awarded": 0,
+      "justification": "See tests and static analysis notes."
+    },
+    {
+      "criterion_id": "R7",
+      "label": "code clarity and decomposition",
+      "points_max": 3,
+      "points_awarded": 1,
+      "justification": "See tests and static analysis notes."
+    }
+  ],
+  "milestone_score": {
+    "points_max": 20,
+    "points_awarded": 11
+  },
+  "teacher_facing_summary": {
+    "strengths": [
+      "Core parsing logic present"
+    ],
+    "major_defects": [
+      "See criteria deductions"
+    ],
+    "short_justification": "Partial implementation, parsing mostly works, report formatting incorrect."
+  }
+}

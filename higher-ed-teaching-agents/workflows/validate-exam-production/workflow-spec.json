@@ -1,0 +1,88 @@
+{
+  "workflow_id": "validate-exam-production",
+  "description": "Validate all exam artifacts before student distribution: scientific accuracy, grading fairness, language consistency, and reproducibility of reference materials.",
+  "input_contract": [
+    "mission.json",
+    "statement.md",
+    "rubric.md"
+  ],
+  "required_skills": [
+    "scientific-and-pedagogical-auditor",
+    "orchestration-policy-enforcer"
+  ],
+  "optional_skills": [
+    "language-and-terminology-governor",
+    "evaluation-and-quality-harness"
+  ],
+  "execution_order": [
+    "scientific-and-pedagogical-auditor",
+    "orchestration-policy-enforcer"
+  ],
+  "optional_extensions": {
+    "language-and-terminology-governor": "Run before scientific-and-pedagogical-auditor when language_mode is 'primary-with-secondary-companions' to check terminology drift.",
+    "evaluation-and-quality-harness": "Run after scientific-and-pedagogical-auditor to programmatically verify reference solution and test suite consistency."
+  },
+  "artifacts_expected": [
+    "mission.json",
+    "statement.md",
+    "rubric.md",
+    "validation-report.md",
+    "quality-report.json",
+    "run-manifest.json"
+  ],
+  "artifacts_optional": [
+    "language-report.json",
+    "reference/",
+    "tests/"
+  ],
+  "quality_gates": [
+    {
+      "id": "QG1",
+      "label": "statement-complete",
+      "check": "statement.md is non-empty and contains all sections expected for the evaluation_mode",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "statement.md"
+      }
+    },
+    {
+      "id": "QG2",
+      "label": "rubric-complete",
+      "check": "rubric.md has computable total points, at least one criterion per learning outcome, and no ambiguous partial-credit rules",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "rubric.md"
+      }
+    },
+    {
+      "id": "QG3",
+      "label": "no-critical-defects",
+      "check": "scientific-and-pedagogical-auditor found no unresolved critical defects",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    },
+    {
+      "id": "QG4",
+      "label": "policy-gate-passed",
+      "check": "orchestration-policy-enforcer confirmed all mandatory artifacts and policies are satisfied",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    }
+  ],
+  "human_review_required_if": [
+    "quality report overall_status is review or fail",
+    "auditor found any critical defect regardless of status",
+    "rubric total points cannot be computed unambiguously",
+    "language report overall_status is review and language_mode is primary-with-secondary-companions"
+  ],
+  "language_constraints": {
+    "must_follow_mission_language": true,
+    "must_reject_mixed_language_outputs": true,
+    "must_apply_terminology_glossary": true,
+    "must_emit_language_report": true
+  }
+}

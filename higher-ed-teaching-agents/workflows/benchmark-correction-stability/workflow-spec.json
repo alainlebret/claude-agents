@@ -1,0 +1,90 @@
+{
+  "workflow_id": "benchmark-correction-stability",
+  "description": "Test the stability of automated or AI-assisted grading by re-running a fixed grading case multiple times, measuring score and ranking variance, and failing if thresholds are exceeded.",
+  "input_contract": [
+    "mission.json",
+    "benchmark-case.json"
+  ],
+  "required_skills": [
+    "evaluation-and-quality-harness",
+    "scientific-and-pedagogical-auditor"
+  ],
+  "optional_skills": [
+    "orchestration-policy-enforcer"
+  ],
+  "execution_order": [
+    "evaluation-and-quality-harness",
+    "scientific-and-pedagogical-auditor"
+  ],
+  "optional_extensions": {
+    "orchestration-policy-enforcer": "Run as last step to verify all policy requirements are met."
+  },
+  "artifacts_expected": [
+    "mission.json",
+    "benchmark-case.json",
+    "benchmark-report.json",
+    "quality-report.json",
+    "run-manifest.json"
+  ],
+  "artifacts_optional": [
+    "benchmark/"
+  ],
+  "quality_gates": [
+    {
+      "id": "QG1",
+      "label": "benchmark-case-present",
+      "check": "benchmark-case.json exists with at least one fixed grading scenario and expected scores",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "benchmark-case.json"
+      }
+    },
+    {
+      "id": "QG2",
+      "label": "benchmark-report-present",
+      "check": "benchmark-report.json exists with score delta and ranking delta measurements",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "benchmark-report.json"
+      }
+    },
+    {
+      "id": "QG3",
+      "label": "score-delta-within-threshold",
+      "check": "maximum score delta across all runs is within the threshold defined in benchmark-case.json",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    },
+    {
+      "id": "QG4",
+      "label": "ranking-delta-within-threshold",
+      "check": "ranking order is stable across all runs (no inversions beyond allowed threshold)",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    },
+    {
+      "id": "QG5",
+      "label": "audit-confirmed",
+      "check": "scientific-and-pedagogical-auditor reviewed benchmark results and confirmed grading stability",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    }
+  ],
+  "human_review_required_if": [
+    "quality report overall_status is review or fail",
+    "score delta exceeds threshold in benchmark-case.json",
+    "ranking inversions are detected between runs",
+    "fewer than the required number of benchmark runs were completed"
+  ],
+  "language_constraints": {
+    "must_follow_mission_language": false,
+    "must_reject_mixed_language_outputs": false,
+    "must_apply_terminology_glossary": false,
+    "must_emit_language_report": false
+  }
+}

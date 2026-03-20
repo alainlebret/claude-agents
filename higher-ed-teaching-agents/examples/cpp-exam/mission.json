@@ -1,0 +1,37 @@
+{
+  "title": "Examen machine C++: mini parseur de logs",
+  "level": "L3",
+  "duration": "2h",
+  "evaluation_mode": "machine exam",
+  "language": "fr",
+  "language_mode": "primary-with-secondary-companions",
+  "artifact_language_map": {
+    "statement": "fr",
+    "rubric": "fr",
+    "reports": "fr",
+    "statement_en": "en",
+    "rubric_en": "en"
+  },
+  "audience": "Étudiants L3 informatique",
+  "context": "Examen terminal de programmation système et outillage C++",
+  "prerequisites": [
+    "Bases de C++17/C++20",
+    "Lecture de fichiers texte",
+    "Compilation avec CMake"
+  ],
+  "constraints": [
+    "Pas d'accès Internet",
+    "Compilation locale uniquement",
+    "Utiliser la bibliothèque standard"
+  ],
+  "deliverables": [
+    "Code source compilable",
+    "Sortie conforme aux exemples",
+    "Gestion d'erreurs explicite"
+  ],
+  "learning_outcomes": [
+    "Implémenter un traitement de flux texte en C++",
+    "Concevoir un code robuste face aux entrées invalides",
+    "Produire une solution reproductible via CMake"
+  ]
+}

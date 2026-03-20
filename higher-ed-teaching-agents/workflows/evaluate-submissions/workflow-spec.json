@@ -1,0 +1,91 @@
+{
+  "workflow_id": "evaluate-submissions",
+  "description": "Evaluate a batch of student submissions for a practical assignment or project using evidence-first grading.",
+  "input_contract": [
+    "mission.json",
+    "statement.md",
+    "rubric.md"
+  ],
+  "required_skills": [
+    "submission-evaluator",
+    "scientific-and-pedagogical-auditor",
+    "evaluation-and-quality-harness"
+  ],
+  "optional_skills": [
+    "test-and-oracle-builder",
+    "orchestration-policy-enforcer"
+  ],
+  "execution_order": [
+    "submission-evaluator",
+    "scientific-and-pedagogical-auditor",
+    "evaluation-and-quality-harness"
+  ],
+  "optional_extensions": {
+    "test-and-oracle-builder": "Run before submission-evaluator when automated test oracles are needed to support evidence collection.",
+    "orchestration-policy-enforcer": "Run as last step to verify all policy requirements are met."
+  },
+  "artifacts_expected": [
+    "mission.json",
+    "statement.md",
+    "rubric.md",
+    "scores.json",
+    "evidence/",
+    "quality-report.json",
+    "run-manifest.json"
+  ],
+  "artifacts_optional": [
+    "feedback/",
+    "benchmark-case.json"
+  ],
+  "quality_gates": [
+    {
+      "id": "QG1",
+      "label": "mission-and-rubric-present",
+      "check": "mission.json and rubric.md exist and are non-empty",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "rubric.md"
+      }
+    },
+    {
+      "id": "QG2",
+      "label": "evidence-present",
+      "check": "evidence/ directory exists with at least one file per evaluated submission",
+      "type": "directory_nonempty",
+      "severity": "required",
+      "params": {
+        "path": "evidence/"
+      }
+    },
+    {
+      "id": "QG3",
+      "label": "scores-present",
+      "check": "scores.json exists with a score entry for every evaluated submission",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "scores.json"
+      }
+    },
+    {
+      "id": "QG4",
+      "label": "non-double-penalty",
+      "check": "scientific-and-pedagogical-auditor confirmed no criterion penalised more than once for the same defect",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    }
+  ],
+  "human_review_required_if": [
+    "quality report overall_status is review or fail",
+    "evidence directory is missing for any submission",
+    "score variance is abnormally high (possible rubric ambiguity)"
+  ],
+  "language_constraints": {
+    "must_follow_mission_language": true,
+    "must_reject_mixed_language_outputs": true,
+    "must_apply_terminology_glossary": true,
+    "must_emit_language_report": true
+  }
+}

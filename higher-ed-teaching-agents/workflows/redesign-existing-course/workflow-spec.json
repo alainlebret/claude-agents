@@ -1,0 +1,111 @@
+{
+  "workflow_id": "redesign-existing-course",
+  "description": "Audit an existing course and produce a revised version addressing identified weaknesses in scientific accuracy, pedagogical progression, workload, or assessment alignment.",
+  "input_contract": [
+    "mission.json"
+  ],
+  "required_skills": [
+    "pedagogical-mission-framer",
+    "course-redesign-analyst",
+    "course-writer",
+    "rubric-builder",
+    "scientific-and-pedagogical-auditor"
+  ],
+  "optional_skills": [
+    "tp-lab-designer",
+    "exam-and-assessment-designer",
+    "pedagogical-figure-designer",
+    "domain-context-scenario-builder",
+    "language-and-terminology-governor",
+    "orchestration-policy-enforcer"
+  ],
+  "execution_order": [
+    "pedagogical-mission-framer",
+    "course-redesign-analyst",
+    "course-writer",
+    "rubric-builder",
+    "scientific-and-pedagogical-auditor"
+  ],
+  "optional_extensions": {
+    "tp-lab-designer": "Run after course-writer when lab sessions were flagged as problematic in the audit.",
+    "exam-and-assessment-designer": "Run after rubric-builder when assessments were flagged as misaligned.",
+    "pedagogical-figure-designer": "Run after course-writer to replace or create figures flagged in the audit.",
+    "domain-context-scenario-builder": "Run after course-writer to re-embed examples in a more relevant domain.",
+    "language-and-terminology-governor": "Run as first step when language_mode is 'primary-with-secondary-companions'.",
+    "orchestration-policy-enforcer": "Run as last step to verify all policy requirements are met."
+  },
+  "artifacts_expected": [
+    "mission.json",
+    "audit-report.md",
+    "rubric.md",
+    "quality-report.json",
+    "run-manifest.json"
+  ],
+  "artifacts_optional": [
+    "lecture-notes/",
+    "labs/",
+    "figures/"
+  ],
+  "quality_gates": [
+    {
+      "id": "QG1",
+      "label": "mission-present",
+      "check": "mission.json exists describing the redesign goals and constraints",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "mission.json"
+      }
+    },
+    {
+      "id": "QG2",
+      "label": "audit-report-present",
+      "check": "audit-report.md exists with a structured critique of the original material",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "audit-report.md"
+      }
+    },
+    {
+      "id": "QG3",
+      "label": "all-critical-defects-resolved",
+      "check": "every defect marked critical in audit-report.md is either fixed or explicitly deferred with justification",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    },
+    {
+      "id": "QG4",
+      "label": "rubric-updated",
+      "check": "rubric.md reflects the updated learning outcomes",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "rubric.md"
+      }
+    },
+    {
+      "id": "QG5",
+      "label": "audit-go-nogo-on-revised",
+      "check": "scientific-and-pedagogical-auditor issued a go/no-go on the revised version, not the original",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    }
+  ],
+  "human_review_required_if": [
+    "quality report overall_status is review or fail",
+    "critical defects were deferred without justification",
+    "updated learning outcomes are still not observable or measurable"
+  ],
+  "language_constraints": {
+    "must_follow_mission_language": true,
+    "must_reject_mixed_language_outputs": true,
+    "must_apply_terminology_glossary": true,
+    "must_emit_language_report": true
+  },
+  "skip_conditions": {
+    "pedagogical-mission-framer": "Skip if mission.json already exists, passes validate_mission.py, and redesign goals are clearly stated."
+  }
+}

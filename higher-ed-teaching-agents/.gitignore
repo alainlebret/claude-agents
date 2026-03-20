@@ -1,0 +1,17 @@
+# Répertoires de runs générés (horodatés, peuvent être volumineux)
+examples/*/runs/
+
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+*.swo

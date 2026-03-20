@@ -1,0 +1,63 @@
+{
+  "artifact": "rust-exam",
+  "workflow_id": "rust-exam-end-to-end",
+  "programmatic_checks": [
+    {
+      "id": "PC-ARTIFACTS",
+      "severity": "required",
+      "status": "pass",
+      "note": "All expected artifacts present."
+    },
+    {
+      "id": "QG1",
+      "severity": "required",
+      "status": "pass",
+      "note": "mission.json exists."
+    },
+    {
+      "id": "QG2",
+      "severity": "required",
+      "status": "pass",
+      "note": "statement.md exists."
+    },
+    {
+      "id": "QG3",
+      "severity": "required",
+      "status": "pass",
+      "note": "rubric.md exists."
+    },
+    {
+      "id": "QG4",
+      "severity": "required",
+      "status": "pass",
+      "note": "reference/Cargo.toml exists."
+    },
+    {
+      "id": "QG5",
+      "severity": "required",
+      "status": "pass",
+      "note": "reference/src/main.rs exists."
+    },
+    {
+      "id": "QG6",
+      "severity": "required",
+      "status": "pass",
+      "note": "Command succeeded: cargo build --manifest-path reference/Cargo.toml"
+    },
+    {
+      "id": "QG7",
+      "severity": "required",
+      "status": "pass",
+      "note": "Command succeeded: cargo test --manifest-path reference/Cargo.toml"
+    },
+    {
+      "id": "QG8",
+      "severity": "warning",
+      "status": "review",
+      "note": "Manual attestation required."
+    }
+  ],
+  "rubric_checks": [],
+  "llm_audit_checks": [],
+  "overall_status": "review"
+}

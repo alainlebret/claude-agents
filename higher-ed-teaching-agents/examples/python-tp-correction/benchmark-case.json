@@ -1,0 +1,4 @@
+{
+  "case_id": "benchmark-python-tp-correction-001",
+  "goal": "Measure stability and traceability of evidence-based grading for a small Python TP."
+}

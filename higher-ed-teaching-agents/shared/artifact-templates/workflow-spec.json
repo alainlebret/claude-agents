@@ -1,0 +1,9 @@
+{
+  "workflow_id": "example-workflow",
+  "input_contract": [
+    "mission.json"
+  ],
+  "required_skills": [],
+  "execution_order": [],
+  "artifacts_expected": []
+}

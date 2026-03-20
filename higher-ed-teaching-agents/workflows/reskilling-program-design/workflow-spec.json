@@ -1,0 +1,112 @@
+{
+  "workflow_id": "reskilling-program-design",
+  "description": "Adapt or create a computing training path for adult learners, continuing education, or career transition programs.",
+  "input_contract": [
+    "mission.json"
+  ],
+  "required_skills": [
+    "pedagogical-mission-framer",
+    "professional-reskilling-designer",
+    "course-writer",
+    "rubric-builder",
+    "scientific-and-pedagogical-auditor"
+  ],
+  "optional_skills": [
+    "tp-lab-designer",
+    "project-fil-rouge-designer",
+    "exam-and-assessment-designer",
+    "domain-context-scenario-builder",
+    "language-and-terminology-governor",
+    "orchestration-policy-enforcer"
+  ],
+  "execution_order": [
+    "pedagogical-mission-framer",
+    "professional-reskilling-designer",
+    "course-writer",
+    "rubric-builder",
+    "scientific-and-pedagogical-auditor"
+  ],
+  "optional_extensions": {
+    "tp-lab-designer": "Run after course-writer to design hands-on lab sessions for each module.",
+    "project-fil-rouge-designer": "Run after course-writer when the program includes a multi-week capstone project.",
+    "exam-and-assessment-designer": "Run after rubric-builder to produce formal assessments aligned with the reskilling objectives.",
+    "domain-context-scenario-builder": "Run after course-writer to embed all materials in a credible professional sector scenario.",
+    "language-and-terminology-governor": "Run as first step when language_mode is 'primary-with-secondary-companions'.",
+    "orchestration-policy-enforcer": "Run as last step to verify all policy requirements are met."
+  },
+  "artifacts_expected": [
+    "mission.json",
+    "program-architecture.md",
+    "session-sequence.md",
+    "rubric.md",
+    "quality-report.json",
+    "run-manifest.json"
+  ],
+  "artifacts_optional": [
+    "labs/",
+    "project-spec.md",
+    "assessment.md",
+    "transition-notes.md"
+  ],
+  "quality_gates": [
+    {
+      "id": "QG1",
+      "label": "mission-present",
+      "check": "mission.json exists with level set to 'professional' or equivalent",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "mission.json"
+      }
+    },
+    {
+      "id": "QG2",
+      "label": "program-architecture-present",
+      "check": "program-architecture.md exists describing modules, durations, and prerequisites",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "program-architecture.md"
+      }
+    },
+    {
+      "id": "QG3",
+      "label": "session-sequence-present",
+      "check": "session-sequence.md exists with at least one module described",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "session-sequence.md"
+      }
+    },
+    {
+      "id": "QG4",
+      "label": "rubric-present",
+      "check": "rubric.md exists with at least one criterion and employability alignment noted",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "rubric.md"
+      }
+    },
+    {
+      "id": "QG5",
+      "label": "audit-go-nogo",
+      "check": "scientific-and-pedagogical-auditor issued a go/no-go with no unresolved critical defects",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    }
+  ],
+  "human_review_required_if": [
+    "quality report overall_status is review or fail",
+    "professional-reskilling-designer flags prerequisite bridge modules as missing",
+    "workload estimate exceeds delivery mode constraints"
+  ],
+  "language_constraints": {
+    "must_follow_mission_language": true,
+    "must_reject_mixed_language_outputs": true,
+    "must_apply_terminology_glossary": true,
+    "must_emit_language_report": true
+  }
+}

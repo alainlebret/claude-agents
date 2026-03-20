@@ -1,0 +1,43 @@
+{
+  "example": "java-exam",
+  "default_language": "fr",
+  "language_mode": "primary-with-secondary-companions",
+  "checks": [
+    {
+      "artifact": "statement.md",
+      "expected_language": "fr",
+      "detected_language": "fr",
+      "status": "pass",
+      "note": "Language appears consistent."
+    },
+    {
+      "artifact": "rubric.md",
+      "expected_language": "fr",
+      "detected_language": "fr",
+      "status": "pass",
+      "note": "Language appears consistent."
+    },
+    {
+      "artifact": "quality-report.json",
+      "expected_language": "fr",
+      "detected_language": "n/a",
+      "status": "pass",
+      "note": "Structured data file — language check skipped."
+    },
+    {
+      "artifact": "statement.en.md",
+      "expected_language": "en",
+      "detected_language": "unknown",
+      "status": "pass",
+      "note": "Language appears consistent."
+    },
+    {
+      "artifact": "rubric.en.md",
+      "expected_language": "en",
+      "detected_language": "unknown",
+      "status": "pass",
+      "note": "Language appears consistent."
+    }
+  ],
+  "overall_status": "pass"
+}

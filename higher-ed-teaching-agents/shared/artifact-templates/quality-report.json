@@ -1,0 +1,8 @@
+{
+  "artifact": "example.md",
+  "workflow_id": "example-workflow",
+  "programmatic_checks": [],
+  "rubric_checks": [],
+  "llm_audit_checks": [],
+  "overall_status": "review"
+}

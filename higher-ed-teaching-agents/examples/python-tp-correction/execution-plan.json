@@ -1,0 +1,63 @@
+{
+  "workflow_id": "python-tp-correction-end-to-end",
+  "mission_title": "Correction of a Python TP on log parsing",
+  "mission_file": "mission.json",
+  "skills_in_order": [
+    "pedagogical-mission-framer",
+    "rubric-builder",
+    "test-and-oracle-builder",
+    "submission-evaluator",
+    "scientific-and-pedagogical-auditor",
+    "evaluation-and-quality-harness"
+  ],
+  "artifacts_expected": [
+    "mission.json",
+    "statement.md",
+    "rubric.md",
+    "scores.json",
+    "quality-report.json",
+    "run-manifest.json"
+  ],
+  "quality_gates": [
+    {
+      "id": "QG1",
+      "label": "mission-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "mission.json"
+      }
+    },
+    {
+      "id": "QG2",
+      "label": "statement-and-rubric-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "statement.md"
+      }
+    },
+    {
+      "id": "QG3",
+      "label": "evidence-directory-present",
+      "type": "directory_nonempty",
+      "severity": "required",
+      "params": {
+        "path": "evidence/"
+      }
+    },
+    {
+      "id": "QG4",
+      "label": "scores-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "scores.json"
+      }
+    }
+  ],
+  "human_review_required_if": [
+    "quality report overall status is review or fail",
+    "evidence directory is missing"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "run_id": "RUN-EXAMPLE-001",
+  "workflow_id": "example-workflow",
+  "skills_used": [],
+  "artifacts_in": [],
+  "artifacts_out": [],
+  "quality_gates": [],
+  "status": "running"
+}

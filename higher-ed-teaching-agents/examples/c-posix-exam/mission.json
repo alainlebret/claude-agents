@@ -1,0 +1,57 @@
+{
+  "title": "Machine exam in C/POSIX: supervised multi-process logger",
+  "audience": "M1 computer science students — systems programming track",
+  "level": "M1",
+  "context": "SE5 course — advanced operating systems, semester 2. Students have completed SE3 (processes) and SE4 (IPC). This exam is the final individual assessment.",
+  "duration": "2h",
+  "evaluation_mode": "machine exam",
+  "prerequisites": [
+    "fork, exec, waitpid",
+    "pipe, dup2, close",
+    "signal handling (SIGTERM, SIGPIPE)",
+    "file descriptors and POSIX I/O",
+    "Makefile basics"
+  ],
+  "learning_outcomes": [
+    "Use fork and pipe to create a supervised multi-process pipeline",
+    "Implement structured logging in C with timestamps and PID",
+    "Handle process exit codes and propagate errors correctly",
+    "Write a Makefile that compiles cleanly with -Wall -Wextra"
+  ],
+  "constraints": [
+    "No internet access",
+    "GCC only — no external libraries beyond libc and POSIX",
+    "Must compile without warnings on Linux with -Wall -Wextra",
+    "Valgrind must report no memory leaks on the nominal test case"
+  ],
+  "deliverables": [
+    "supervisor.c — compilable C source file",
+    "Makefile — with 'all' and 'clean' targets"
+  ],
+  "risks": [
+    "Students may confuse dup2 argument order",
+    "Pipe read/write end confusion is common",
+    "Forgetting to close unused pipe ends leads to deadlock"
+  ],
+  "open_questions": [],
+  "language": "fr",
+  "secondary_language": "en",
+  "audience_language": "fr",
+  "artifact_language_map": {
+    "course": "fr",
+    "td": "fr",
+    "tp": "fr",
+    "exam": "fr",
+    "statement": "fr",
+    "rubric": "fr",
+    "feedback": "fr",
+    "slides": "fr",
+    "code": "en",
+    "code_comments": "en",
+    "tests": "en",
+    "figure_labels": "fr",
+    "statement_en": "en",
+    "rubric_en": "en"
+  },
+  "language_mode": "primary-with-secondary-companions"
+}

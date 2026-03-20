@@ -10,7 +10,7 @@ Each sub-project is a self-contained package: skills, workflows, validation tool
                   
 | Project | Description | Status |                                                                                                  
 |---|---|---|
-| [higher-ed-teaching-agents](higher-ed-teaching-agents/) | Exams, labs, lectures, grading — for CS instructors | stable |          
+| [higher-ed-teaching-agents](higher-ed-teaching-agents/) | Exams, labs, lectures, grading — for CS instructors | beta |          
 
 More projects coming.
 
@@ -29,6 +29,7 @@ Install a project once, then use its slash command from any working directory:
 ```bash
 cd ~/.claude/higher-ed-teaching-agents
 bash install.sh # --> installs /teaching and /enseignement in Claude Code
+```
 
 ---             
 
@@ -39,10 +40,11 @@ bash install.sh # --> installs /teaching and /enseignement in Claude Code
 
 ---                                                                                                                                 
 
-## Contributing
+## Current status
 
-Contributions welcome: new projects, new skills, new workflows, bug fixes.
-See CONTRIBUTING.md.
+This repository is in active construction and currently in public beta.
+External PRs are not accepted yet.
+Issue reporting may be opened later when the project structure stabilizes.
 
 ---
 

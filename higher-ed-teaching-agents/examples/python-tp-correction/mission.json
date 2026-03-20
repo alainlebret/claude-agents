@@ -1,0 +1,51 @@
+{
+  "title": "Correction of a Python TP on log parsing",
+  "audience": "L3 computer science students — software development track",
+  "level": "L3",
+  "context": "INF3-PYTHON course — semester 1. This TP is the second graded lab, submitted individually. Students have 3 weeks to complete it.",
+  "duration": "3h",
+  "evaluation_mode": "tp",
+  "prerequisites": [
+    "Python 3 basics (functions, loops, dictionaries)",
+    "File I/O in Python (open, read, write)",
+    "String manipulation and str.split()",
+    "Basic regular expressions with re module"
+  ],
+  "learning_outcomes": [
+    "Parse structured text log lines reliably using string splitting and regex",
+    "Build frequency dictionaries from parsed data",
+    "Render ordered summary reports to stdout in a specified format",
+    "Handle malformed input lines without crashing"
+  ],
+  "constraints": [
+    "Python 3.10 or higher",
+    "No external libraries — standard library only",
+    "Script must accept input filename as first CLI argument",
+    "Exit code 0 on success, non-zero on unrecoverable error"
+  ],
+  "deliverables": [
+    "log_parser.py — main script",
+    "README.md — usage instructions (optional but valued)"
+  ],
+  "risks": [
+    "Students may crash on empty or malformed lines",
+    "Off-by-one errors in line splitting are common",
+    "Encoding issues on non-ASCII log content"
+  ],
+  "open_questions": [],
+  "language": "fr",
+  "secondary_language": "en",
+  "audience_language": "fr",
+  "artifact_language_map": {
+    "statement": "fr",
+    "rubric": "fr",
+    "feedback": "fr",
+    "code": "en",
+    "code_comments": "en",
+    "tests": "en",
+    "reports": "fr",
+    "statement_en": "en",
+    "rubric_en": "en"
+  },
+  "language_mode": "primary-with-secondary-companions"
+}

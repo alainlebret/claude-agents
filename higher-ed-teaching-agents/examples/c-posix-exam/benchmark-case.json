@@ -1,0 +1,4 @@
+{
+  "case_id": "benchmark-c-posix-exam-001",
+  "goal": "Verify that exam generation remains aligned, feasible, and auditable."
+}

@@ -1,0 +1,126 @@
+{
+  "workflow_id": "create-tp",
+  "description": "Design a technically feasible lab session with a clear setup, milestones, deliverables, test suite, reference solution, and grading rubric.",
+  "input_contract": [
+    "mission.json"
+  ],
+  "required_skills": [
+    "pedagogical-mission-framer",
+    "tp-lab-designer",
+    "reference-code-engineer",
+    "test-and-oracle-builder",
+    "rubric-builder",
+    "scientific-and-pedagogical-auditor"
+  ],
+  "optional_skills": [
+    "dataset-and-input-factory",
+    "domain-context-scenario-builder",
+    "pedagogical-figure-designer",
+    "language-and-terminology-governor",
+    "orchestration-policy-enforcer"
+  ],
+  "execution_order": [
+    "pedagogical-mission-framer",
+    "tp-lab-designer",
+    "reference-code-engineer",
+    "test-and-oracle-builder",
+    "rubric-builder",
+    "scientific-and-pedagogical-auditor"
+  ],
+  "optional_extensions": {
+    "dataset-and-input-factory": "Run after tp-lab-designer when the lab requires synthetic datasets, input files, or edge-case inputs.",
+    "domain-context-scenario-builder": "Run after tp-lab-designer to embed the lab in a credible professional sector scenario.",
+    "pedagogical-figure-designer": "Run after tp-lab-designer when the lab requires architecture or flow diagrams.",
+    "language-and-terminology-governor": "Run as first step when language_mode is 'primary-with-secondary-companions'.",
+    "orchestration-policy-enforcer": "Run as last step to verify all policy requirements are met."
+  },
+  "artifacts_expected": [
+    "mission.json",
+    "statement.md",
+    "rubric.md",
+    "reference/BUILD.md",
+    "tests/test-matrix.md",
+    "quality-report.json",
+    "run-manifest.json"
+  ],
+  "artifacts_optional": [
+    "statement.en.md",
+    "rubric.en.md",
+    "data/",
+    "figures/"
+  ],
+  "quality_gates": [
+    {
+      "id": "QG1",
+      "label": "mission-present",
+      "check": "mission.json exists with title, level, duration, and learning_outcomes",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "mission.json"
+      }
+    },
+    {
+      "id": "QG2",
+      "label": "statement-present",
+      "check": "statement.md exists and is non-empty",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "statement.md"
+      }
+    },
+    {
+      "id": "QG3",
+      "label": "rubric-present",
+      "check": "rubric.md exists with at least one criterion",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "rubric.md"
+      }
+    },
+    {
+      "id": "QG4",
+      "label": "reference-solution-present",
+      "check": "reference/ directory exists with BUILD.md and at least one source file",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "reference/BUILD.md"
+      }
+    },
+    {
+      "id": "QG5",
+      "label": "tests-present",
+      "check": "tests/test-matrix.md exists and covers nominal, edge, and error cases",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "tests/test-matrix.md"
+      }
+    },
+    {
+      "id": "QG6",
+      "label": "feasibility-confirmed",
+      "check": "scientific-and-pedagogical-auditor confirmed lab is completable within stated duration",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    }
+  ],
+  "human_review_required_if": [
+    "quality report overall_status is review or fail",
+    "reference solution does not pass all tests",
+    "rubric criteria cannot be mapped to test cases"
+  ],
+  "language_constraints": {
+    "must_follow_mission_language": true,
+    "must_reject_mixed_language_outputs": true,
+    "must_apply_terminology_glossary": true,
+    "must_emit_language_report": true
+  },
+  "skip_conditions": {
+    "pedagogical-mission-framer": "Skip if mission.json already exists, passes validate_mission.py, and all required fields are filled."
+  }
+}

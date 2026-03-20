@@ -1,0 +1,57 @@
+{
+  "artifact": "java-exam",
+  "workflow_id": "java-exam-end-to-end",
+  "programmatic_checks": [
+    {
+      "id": "PC-ARTIFACTS",
+      "severity": "required",
+      "status": "pass",
+      "note": "All expected artifacts present."
+    },
+    {
+      "id": "QG1",
+      "severity": "required",
+      "status": "pass",
+      "note": "mission.json exists."
+    },
+    {
+      "id": "QG2",
+      "severity": "required",
+      "status": "pass",
+      "note": "statement.md exists."
+    },
+    {
+      "id": "QG3",
+      "severity": "required",
+      "status": "pass",
+      "note": "rubric.md exists."
+    },
+    {
+      "id": "QG4",
+      "severity": "required",
+      "status": "pass",
+      "note": "reference/src/Main.java exists."
+    },
+    {
+      "id": "QG5",
+      "severity": "required",
+      "status": "pass",
+      "note": "Command succeeded: javac -d reference/build reference/src/Main.java"
+    },
+    {
+      "id": "QG6",
+      "severity": "required",
+      "status": "pass",
+      "note": "Command succeeded: java -cp reference/build Main reference/testdata/sample.log"
+    },
+    {
+      "id": "QG7",
+      "severity": "warning",
+      "status": "review",
+      "note": "Manual attestation required."
+    }
+  ],
+  "rubric_checks": [],
+  "llm_audit_checks": [],
+  "overall_status": "review"
+}

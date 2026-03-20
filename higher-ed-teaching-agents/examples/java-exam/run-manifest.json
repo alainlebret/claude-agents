@@ -1,0 +1,105 @@
+{
+  "run_id": "RUN-JAVA-EXAM-END-TO-END-20260320T175824Z",
+  "workflow_id": "java-exam-end-to-end",
+  "skills_used": [
+    "pedagogical-mission-framer",
+    "exam-and-assessment-designer",
+    "rubric-builder",
+    "reference-code-engineer",
+    "test-and-oracle-builder",
+    "scientific-and-pedagogical-auditor",
+    "evaluation-and-quality-harness"
+  ],
+  "artifacts_in": [
+    "mission.json"
+  ],
+  "artifacts_out": [
+    "mission.json",
+    "statement.md",
+    "rubric.md",
+    "reference/src/Main.java",
+    "tests/test-matrix.md",
+    "quality-report.json",
+    "run-manifest.json"
+  ],
+  "quality_gates": [
+    {
+      "id": "QG1",
+      "label": "mission-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "mission.json"
+      }
+    },
+    {
+      "id": "QG2",
+      "label": "statement-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "statement.md"
+      }
+    },
+    {
+      "id": "QG3",
+      "label": "rubric-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "rubric.md"
+      }
+    },
+    {
+      "id": "QG4",
+      "label": "java-reference-source-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "reference/src/Main.java"
+      }
+    },
+    {
+      "id": "QG5",
+      "label": "java-compiles",
+      "type": "command_exit_zero",
+      "severity": "required",
+      "params": {
+        "cmd": [
+          "javac",
+          "-d",
+          "reference/build",
+          "reference/src/Main.java"
+        ],
+        "cwd": ".",
+        "timeout_sec": 120
+      }
+    },
+    {
+      "id": "QG6",
+      "label": "java-runs-nominal",
+      "type": "command_exit_zero",
+      "severity": "required",
+      "params": {
+        "cmd": [
+          "java",
+          "-cp",
+          "reference/build",
+          "Main",
+          "reference/testdata/sample.log"
+        ],
+        "cwd": ".",
+        "timeout_sec": 120
+      }
+    },
+    {
+      "id": "QG7",
+      "label": "audit-go-nogo",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    }
+  ],
+  "status": "review",
+  "completed_at": "2026-03-20T17:58:24Z"
+}

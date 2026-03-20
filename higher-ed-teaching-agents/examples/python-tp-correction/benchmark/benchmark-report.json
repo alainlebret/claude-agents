@@ -1,0 +1,13 @@
+{
+  "benchmark": "python-tp-correction-stability",
+  "reference_scores": {
+    "student-01": 18,
+    "student-02": 11,
+    "student-03": 6
+  },
+  "runs_checked": 3,
+  "max_delta": 1,
+  "ranking_changes": 2,
+  "accepted_threshold": 1,
+  "status": "review"
+}

@@ -1,0 +1,34 @@
+{
+  "students": [
+    {
+      "student_id": "student-01",
+      "TP1": {
+        "score": 18,
+        "max": 20
+      },
+      "total_20": 18
+    },
+    {
+      "student_id": "student-02",
+      "TP1": {
+        "score": 11,
+        "max": 20
+      },
+      "total_20": 11
+    },
+    {
+      "student_id": "student-03",
+      "TP1": {
+        "score": 6,
+        "max": 20
+      },
+      "total_20": 6
+    }
+  ],
+  "global_stats": {
+    "students_processed": 3,
+    "fully_compilable_submissions": 3,
+    "partially_exploitable_submissions": 2,
+    "blocked_submissions": 0
+  }
+}

@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+import argparse
+import json
+from pathlib import Path
+
+# Distinctive French tokens: longer phrases or accented words unlikely to appear in English prose
+FRENCH_HINTS = [
+    "qu'il", "qu'elle", "n'est", "c'est", "l'étudiant", "l'objectif",
+    " barème ", " énoncé ", " exercice ", " livrable ", " étudiants ",
+    " critère ", " séance ", " travaux ", " compétence ", " comportement ",
+    " gestion ", " clarté ", " présentation ", " attendu ", " pénalité ",
+]
+# Distinctive English tokens: phrases unlikely to appear in French prose
+ENGLISH_HINTS = [
+    " the student", " the instructor", " must be ", " should be ",
+    " expected ", " grading ", " rubric ", " submission ", " deliverable ",
+    " worksheet ", " assignment ", " learning outcome", " penalty ",
+    " lecture ", " handout ",
+]
+# Accented characters are a strong signal for French
+FRENCH_ACCENTS = set("àâäéèêëîïôùûüç")
+
+def classify_text(text: str) -> str:
+    if not text.strip():
+        return "unknown"
+    low = " " + text.lower().replace("\n", " ") + " "
+    fr = sum(1 for tok in FRENCH_HINTS if tok in low)
+    en = sum(1 for tok in ENGLISH_HINTS if tok in low)
+    # Accented characters count as strong French evidence (each unique accent = 1 point)
+    fr += len(set(text.lower()) & FRENCH_ACCENTS)
+    # Require a minimum margin of 2 to avoid misclassifying short or mixed texts
+    if fr - en >= 2:
+        return "fr"
+    if en - fr >= 2:
+        return "en"
+    return "unknown"
+
+def add_check(checks, path: Path, expected: str):
+    if not path.exists():
+        checks.append({
+            "artifact": path.name,
+            "expected_language": expected,
+            "detected_language": "missing",
+            "status": "review",
+            "note": "Artifact missing."
+        })
+        return
+    # JSON files are structured data — language classification does not apply
+    if path.suffix == ".json":
+        checks.append({
+            "artifact": path.name,
+            "expected_language": expected,
+            "detected_language": "n/a",
+            "status": "pass",
+            "note": "Structured data file — language check skipped."
+        })
+        return
+    text = path.read_text(encoding="utf-8", errors="replace")
+    detected = classify_text(text)
+    # Strict mode: unknown detection is not considered compliant when a concrete
+    # expected language is declared.
+    status = "pass" if detected == expected else "review"
+    checks.append({
+        "artifact": path.name,
+        "expected_language": expected,
+        "detected_language": detected,
+        "status": status,
+        "note": "Language appears consistent." if status == "pass" else "Language mismatch or mixed-language drift detected."
+    })
+
+def main():
+    parser = argparse.ArgumentParser(description="Check language policy compliance for an example package.")
+    parser.add_argument("--example", required=True)
+    parser.add_argument("--mission", required=True)
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args()
+
+    example_dir = Path(args.example).resolve()
+    mission = json.loads(Path(args.mission).read_text(encoding="utf-8"))
+    artifact_map = mission.get("artifact_language_map", {})
+    default_lang = mission.get("language", "unknown")
+
+    checks = []
+
+    # Main pedagogical artifacts
+    add_check(checks, example_dir / "statement.md", artifact_map.get("statement", artifact_map.get("exam", default_lang)))
+    add_check(checks, example_dir / "rubric.md", artifact_map.get("rubric", default_lang))
+    add_check(checks, example_dir / "quality-report.json", artifact_map.get("reports", artifact_map.get("feedback", default_lang)))
+
+    # Optional companion artifacts
+    if (example_dir / "statement.en.md").exists():
+        add_check(checks, example_dir / "statement.en.md", artifact_map.get("statement_en", "en"))
+    if (example_dir / "rubric.en.md").exists():
+        add_check(checks, example_dir / "rubric.en.md", artifact_map.get("rubric_en", "en"))
+
+    report = {
+        "example": example_dir.name,
+        "default_language": default_lang,
+        "language_mode": mission.get("language_mode", "single"),
+        "checks": checks,
+        "overall_status": "pass" if all(c["status"] == "pass" for c in checks) else "review"
+    }
+
+    Path(args.output).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+if __name__ == "__main__":
+    main()

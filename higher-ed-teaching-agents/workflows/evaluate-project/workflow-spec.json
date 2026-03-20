@@ -1,0 +1,106 @@
+{
+  "workflow_id": "evaluate-project",
+  "description": "Grade milestone-based projects, capstone assignments, or machine projects through an evidence-first protocol with non-double-penalty enforcement.",
+  "input_contract": [
+    "mission.json",
+    "statement.md",
+    "rubric.md"
+  ],
+  "required_skills": [
+    "rubric-builder",
+    "submission-evaluator",
+    "scientific-and-pedagogical-auditor",
+    "evaluation-and-quality-harness"
+  ],
+  "optional_skills": [
+    "pedagogical-mission-framer",
+    "project-fil-rouge-designer",
+    "test-and-oracle-builder",
+    "orchestration-policy-enforcer"
+  ],
+  "execution_order": [
+    "rubric-builder",
+    "submission-evaluator",
+    "scientific-and-pedagogical-auditor",
+    "evaluation-and-quality-harness"
+  ],
+  "optional_extensions": {
+    "pedagogical-mission-framer": "Run first when the project framing or mission.json is missing or incomplete.",
+    "project-fil-rouge-designer": "Run before rubric-builder only when the project specification must be reconstructed or improved.",
+    "test-and-oracle-builder": "Run before submission-evaluator when automated validation is possible for at least one milestone.",
+    "orchestration-policy-enforcer": "Run as last step to verify all policy requirements are met."
+  },
+  "artifacts_expected": [
+    "mission.json",
+    "statement.md",
+    "rubric.md",
+    "scores.json",
+    "evidence/",
+    "quality-report.json",
+    "run-manifest.json"
+  ],
+  "artifacts_optional": [
+    "feedback/",
+    "benchmark-case.json"
+  ],
+  "quality_gates": [
+    {
+      "id": "QG1",
+      "label": "rubric-and-statement-present",
+      "check": "rubric.md and statement.md exist and are non-empty",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "rubric.md"
+      }
+    },
+    {
+      "id": "QG2",
+      "label": "evidence-per-submission",
+      "check": "evidence/ directory exists with at least one file per evaluated submission or group",
+      "type": "directory_nonempty",
+      "severity": "required",
+      "params": {
+        "path": "evidence/"
+      }
+    },
+    {
+      "id": "QG3",
+      "label": "scores-present",
+      "check": "scores.json exists with an entry for every evaluated submission",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "scores.json"
+      }
+    },
+    {
+      "id": "QG4",
+      "label": "non-double-penalty",
+      "check": "scientific-and-pedagogical-auditor confirmed no criterion is penalised more than once for the same defect",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    },
+    {
+      "id": "QG5",
+      "label": "milestone-evidence-observable",
+      "check": "each milestone in the rubric has a corresponding observable evidence file",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    }
+  ],
+  "human_review_required_if": [
+    "quality report overall_status is review or fail",
+    "evidence is missing for any submission",
+    "non-double-penalty rule violation is detected",
+    "score variance between evaluators exceeds 10% on the same submission"
+  ],
+  "language_constraints": {
+    "must_follow_mission_language": true,
+    "must_reject_mixed_language_outputs": true,
+    "must_apply_terminology_glossary": true,
+    "must_emit_language_report": true
+  }
+}

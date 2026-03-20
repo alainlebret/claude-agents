@@ -1,0 +1,130 @@
+{
+  "run_id": "RUN-CPP-EXAM-END-TO-END-20260320T175822Z",
+  "workflow_id": "cpp-exam-end-to-end",
+  "skills_used": [
+    "pedagogical-mission-framer",
+    "exam-and-assessment-designer",
+    "rubric-builder",
+    "reference-code-engineer",
+    "test-and-oracle-builder",
+    "scientific-and-pedagogical-auditor",
+    "evaluation-and-quality-harness"
+  ],
+  "artifacts_in": [
+    "mission.json"
+  ],
+  "artifacts_out": [
+    "mission.json",
+    "statement.md",
+    "rubric.md",
+    "reference/CMakeLists.txt",
+    "reference/src/main.cpp",
+    "tests/test-matrix.md",
+    "quality-report.json",
+    "run-manifest.json"
+  ],
+  "quality_gates": [
+    {
+      "id": "QG1",
+      "label": "mission-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "mission.json"
+      }
+    },
+    {
+      "id": "QG2",
+      "label": "exam-artifacts-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "statement.md"
+      }
+    },
+    {
+      "id": "QG3",
+      "label": "rubric-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "rubric.md"
+      }
+    },
+    {
+      "id": "QG4",
+      "label": "cpp-reference-cmake-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "reference/CMakeLists.txt"
+      }
+    },
+    {
+      "id": "QG5",
+      "label": "cpp-reference-source-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "reference/src/main.cpp"
+      }
+    },
+    {
+      "id": "QG6",
+      "label": "cpp-cmake-configure",
+      "type": "command_exit_zero",
+      "severity": "required",
+      "params": {
+        "cmd": [
+          "cmake",
+          "-S",
+          "reference",
+          "-B",
+          "reference/build"
+        ],
+        "cwd": ".",
+        "timeout_sec": 120
+      }
+    },
+    {
+      "id": "QG7",
+      "label": "cpp-build",
+      "type": "command_exit_zero",
+      "severity": "required",
+      "params": {
+        "cmd": [
+          "cmake",
+          "--build",
+          "reference/build"
+        ],
+        "cwd": ".",
+        "timeout_sec": 180
+      }
+    },
+    {
+      "id": "QG8",
+      "label": "cpp-tests",
+      "type": "command_exit_zero",
+      "severity": "required",
+      "params": {
+        "cmd": [
+          "ctest",
+          "--test-dir",
+          "reference/build",
+          "--output-on-failure"
+        ],
+        "cwd": ".",
+        "timeout_sec": 180
+      }
+    },
+    {
+      "id": "QG9",
+      "label": "audit-go-nogo",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    }
+  ],
+  "status": "review",
+  "completed_at": "2026-03-20T17:58:22Z"
+}

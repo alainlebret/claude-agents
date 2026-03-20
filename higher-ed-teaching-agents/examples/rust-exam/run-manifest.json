@@ -1,0 +1,114 @@
+{
+  "run_id": "RUN-RUST-EXAM-END-TO-END-20260320T180640Z",
+  "workflow_id": "rust-exam-end-to-end",
+  "skills_used": [
+    "pedagogical-mission-framer",
+    "exam-and-assessment-designer",
+    "rubric-builder",
+    "reference-code-engineer",
+    "test-and-oracle-builder",
+    "scientific-and-pedagogical-auditor",
+    "evaluation-and-quality-harness"
+  ],
+  "artifacts_in": [
+    "mission.json"
+  ],
+  "artifacts_out": [
+    "mission.json",
+    "statement.md",
+    "rubric.md",
+    "reference/Cargo.toml",
+    "reference/src/main.rs",
+    "tests/test-matrix.md",
+    "quality-report.json",
+    "run-manifest.json"
+  ],
+  "quality_gates": [
+    {
+      "id": "QG1",
+      "label": "mission-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "mission.json"
+      }
+    },
+    {
+      "id": "QG2",
+      "label": "statement-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "statement.md"
+      }
+    },
+    {
+      "id": "QG3",
+      "label": "rubric-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "rubric.md"
+      }
+    },
+    {
+      "id": "QG4",
+      "label": "rust-reference-manifest-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "reference/Cargo.toml"
+      }
+    },
+    {
+      "id": "QG5",
+      "label": "rust-reference-source-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "reference/src/main.rs"
+      }
+    },
+    {
+      "id": "QG6",
+      "label": "cargo-build",
+      "type": "command_exit_zero",
+      "severity": "required",
+      "params": {
+        "cmd": [
+          "cargo",
+          "build",
+          "--manifest-path",
+          "reference/Cargo.toml"
+        ],
+        "cwd": ".",
+        "timeout_sec": 180
+      }
+    },
+    {
+      "id": "QG7",
+      "label": "cargo-test",
+      "type": "command_exit_zero",
+      "severity": "required",
+      "params": {
+        "cmd": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "reference/Cargo.toml"
+        ],
+        "cwd": ".",
+        "timeout_sec": 180
+      }
+    },
+    {
+      "id": "QG8",
+      "label": "audit-go-nogo",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    }
+  ],
+  "status": "review",
+  "completed_at": "2026-03-20T18:06:40Z"
+}

@@ -1,0 +1,16 @@
+{
+  "workflow_id": "example-workflow",
+  "mission_file": "mission.json",
+  "skills_in_order": [
+    "pedagogical-mission-framer",
+    "scientific-and-pedagogical-auditor"
+  ],
+  "artifacts_expected": [
+    "draft.md",
+    "audit.md"
+  ],
+  "quality_gates": [
+    "structure-check",
+    "audit-pass"
+  ]
+}

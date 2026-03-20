@@ -1,0 +1,36 @@
+{
+  "title": "Examen machine Java: analyseur de logs niveau",
+  "level": "L3",
+  "duration": "2h",
+  "evaluation_mode": "machine exam",
+  "language": "fr",
+  "language_mode": "primary-with-secondary-companions",
+  "artifact_language_map": {
+    "statement": "fr",
+    "rubric": "fr",
+    "reports": "fr",
+    "statement_en": "en",
+    "rubric_en": "en"
+  },
+  "audience": "Étudiants L3 informatique",
+  "context": "Examen de programmation Java orientée objets",
+  "prerequisites": [
+    "Syntaxe Java",
+    "Lecture de fichiers",
+    "Gestion d'exceptions"
+  ],
+  "constraints": [
+    "Pas d'accès Internet",
+    "Utiliser uniquement la bibliothèque standard Java"
+  ],
+  "deliverables": [
+    "Code Java compilable",
+    "Sortie conforme à l'énoncé",
+    "Gestion d'erreurs explicite"
+  ],
+  "learning_outcomes": [
+    "Implémenter un traitement de fichier texte en Java",
+    "Structurer un code lisible et robuste",
+    "Valider le comportement nominal et en erreur"
+  ]
+}

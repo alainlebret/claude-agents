@@ -1,0 +1,115 @@
+{
+  "workflow_id": "rust-exam-end-to-end",
+  "mission_title": "Examen machine Rust: analyseur de logs",
+  "mission_file": "mission.json",
+  "skills_in_order": [
+    "pedagogical-mission-framer",
+    "exam-and-assessment-designer",
+    "rubric-builder",
+    "reference-code-engineer",
+    "test-and-oracle-builder",
+    "scientific-and-pedagogical-auditor",
+    "evaluation-and-quality-harness"
+  ],
+  "artifacts_expected": [
+    "mission.json",
+    "statement.md",
+    "rubric.md",
+    "reference/Cargo.toml",
+    "reference/src/main.rs",
+    "tests/test-matrix.md",
+    "quality-report.json",
+    "run-manifest.json"
+  ],
+  "quality_gates": [
+    {
+      "id": "QG1",
+      "label": "mission-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "mission.json"
+      }
+    },
+    {
+      "id": "QG2",
+      "label": "statement-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "statement.md"
+      }
+    },
+    {
+      "id": "QG3",
+      "label": "rubric-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "rubric.md"
+      }
+    },
+    {
+      "id": "QG4",
+      "label": "rust-reference-manifest-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "reference/Cargo.toml"
+      }
+    },
+    {
+      "id": "QG5",
+      "label": "rust-reference-source-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "reference/src/main.rs"
+      }
+    },
+    {
+      "id": "QG6",
+      "label": "cargo-build",
+      "type": "command_exit_zero",
+      "severity": "required",
+      "params": {
+        "cmd": [
+          "cargo",
+          "build",
+          "--manifest-path",
+          "reference/Cargo.toml"
+        ],
+        "cwd": ".",
+        "timeout_sec": 180
+      }
+    },
+    {
+      "id": "QG7",
+      "label": "cargo-test",
+      "type": "command_exit_zero",
+      "severity": "required",
+      "params": {
+        "cmd": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "reference/Cargo.toml"
+        ],
+        "cwd": ".",
+        "timeout_sec": 180
+      }
+    },
+    {
+      "id": "QG8",
+      "label": "audit-go-nogo",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    }
+  ],
+  "human_review_required_if": [
+    "quality report overall_status is review or fail",
+    "cargo build or test fails",
+    "auditor reports critical defects"
+  ]
+}

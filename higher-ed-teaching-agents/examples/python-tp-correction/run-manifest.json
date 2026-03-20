@@ -1,0 +1,65 @@
+{
+  "run_id": "RUN-PYTHON-TP-CORRECTION-END-TO-END-20260320T175825Z",
+  "workflow_id": "python-tp-correction-end-to-end",
+  "skills_used": [
+    "pedagogical-mission-framer",
+    "rubric-builder",
+    "test-and-oracle-builder",
+    "submission-evaluator",
+    "scientific-and-pedagogical-auditor",
+    "evaluation-and-quality-harness"
+  ],
+  "artifacts_in": [
+    "mission.json",
+    "statement.md",
+    "rubric.md"
+  ],
+  "artifacts_out": [
+    "mission.json",
+    "statement.md",
+    "rubric.md",
+    "scores.json",
+    "quality-report.json",
+    "run-manifest.json"
+  ],
+  "quality_gates": [
+    {
+      "id": "QG1",
+      "label": "mission-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "mission.json"
+      }
+    },
+    {
+      "id": "QG2",
+      "label": "statement-and-rubric-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "statement.md"
+      }
+    },
+    {
+      "id": "QG3",
+      "label": "evidence-directory-present",
+      "type": "directory_nonempty",
+      "severity": "required",
+      "params": {
+        "path": "evidence/"
+      }
+    },
+    {
+      "id": "QG4",
+      "label": "scores-present",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "scores.json"
+      }
+    }
+  ],
+  "status": "pass",
+  "completed_at": "2026-03-20T17:58:25Z"
+}

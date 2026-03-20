@@ -1,0 +1,36 @@
+{
+  "title": "Examen machine Rust: analyseur de logs",
+  "level": "L3",
+  "duration": "2h",
+  "evaluation_mode": "machine exam",
+  "language": "fr",
+  "language_mode": "primary-with-secondary-companions",
+  "artifact_language_map": {
+    "statement": "fr",
+    "rubric": "fr",
+    "reports": "fr",
+    "statement_en": "en",
+    "rubric_en": "en"
+  },
+  "audience": "Étudiants L3 informatique",
+  "context": "Examen de programmation Rust",
+  "prerequisites": [
+    "Bases de Rust",
+    "Lecture de fichiers",
+    "Gestion d'erreurs"
+  ],
+  "constraints": [
+    "Pas d'accès Internet",
+    "Utiliser la bibliothèque standard Rust"
+  ],
+  "deliverables": [
+    "Code Rust compilable",
+    "Sortie conforme à l'énoncé",
+    "Gestion d'erreurs explicite"
+  ],
+  "learning_outcomes": [
+    "Implémenter un traitement de fichier texte en Rust",
+    "Structurer un code robuste avec gestion d'erreurs",
+    "Valider le comportement via tests reproductibles"
+  ]
+}

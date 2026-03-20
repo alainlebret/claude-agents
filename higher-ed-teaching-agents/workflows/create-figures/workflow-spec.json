@@ -1,0 +1,92 @@
+{
+  "workflow_id": "create-figures",
+  "description": "Identify, specify, generate, and validate the pedagogical figures needed by a course, lab, exam, or project — in SVG, TikZ, PlantUML, or ASCII formats.",
+  "input_contract": [
+    "mission.json"
+  ],
+  "required_skills": [
+    "pedagogical-figure-designer",
+    "scientific-and-pedagogical-auditor"
+  ],
+  "optional_skills": [
+    "pedagogical-mission-framer",
+    "course-writer",
+    "tp-lab-designer",
+    "exam-and-assessment-designer",
+    "orchestration-policy-enforcer"
+  ],
+  "execution_order": [
+    "pedagogical-figure-designer",
+    "scientific-and-pedagogical-auditor"
+  ],
+  "optional_extensions": {
+    "pedagogical-mission-framer": "Run first when the target audience or output medium is still vague.",
+    "course-writer": "Run before pedagogical-figure-designer when lecture content must be produced first to identify needed figures.",
+    "tp-lab-designer": "Run before pedagogical-figure-designer when lab content must be produced first.",
+    "exam-and-assessment-designer": "Run before pedagogical-figure-designer when exam content must be produced first.",
+    "orchestration-policy-enforcer": "Run as last step to verify all policy requirements are met."
+  },
+  "artifacts_expected": [
+    "mission.json",
+    "figures/figure-index.md",
+    "figures/src/",
+    "quality-report.json",
+    "run-manifest.json"
+  ],
+  "artifacts_optional": [
+    "figures/specs/",
+    "figures/captions.md"
+  ],
+  "quality_gates": [
+    {
+      "id": "QG1",
+      "label": "figure-index-present",
+      "check": "figures/figure-index.md exists listing all figures with their purpose and format",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "figures/figure-index.md"
+      }
+    },
+    {
+      "id": "QG2",
+      "label": "figure-sources-present",
+      "check": "figures/src/ directory exists with at least one source file",
+      "type": "directory_nonempty",
+      "severity": "required",
+      "params": {
+        "path": "figures/src/"
+      }
+    },
+    {
+      "id": "QG3",
+      "label": "figures-renderable",
+      "check": "each figure source uses a supported format (SVG, TikZ, PlantUML, ASCII) and is syntactically valid",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    },
+    {
+      "id": "QG4",
+      "label": "audit-go-nogo",
+      "check": "scientific-and-pedagogical-auditor confirmed figures are accurate and pedagogically appropriate",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    }
+  ],
+  "human_review_required_if": [
+    "quality report overall_status is review or fail",
+    "a figure contains a scientific inaccuracy flagged by the auditor",
+    "a figure cannot be rendered without additional tooling"
+  ],
+  "language_constraints": {
+    "must_follow_mission_language": true,
+    "must_reject_mixed_language_outputs": true,
+    "must_apply_terminology_glossary": true,
+    "must_emit_language_report": false
+  },
+  "skip_conditions": {
+    "pedagogical-mission-framer": "Skip if mission.json already exists, passes validate_mission.py, and target medium is clear."
+  }
+}

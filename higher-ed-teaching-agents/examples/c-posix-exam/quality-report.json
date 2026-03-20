@@ -1,0 +1,39 @@
+{
+  "artifact": "c-posix-exam",
+  "workflow_id": "c-posix-exam-end-to-end",
+  "programmatic_checks": [
+    {
+      "id": "PC-ARTIFACTS",
+      "severity": "required",
+      "status": "pass",
+      "note": "All expected artifacts present."
+    },
+    {
+      "id": "QG1",
+      "severity": "required",
+      "status": "pass",
+      "note": "mission.json exists."
+    },
+    {
+      "id": "QG2",
+      "severity": "required",
+      "status": "pass",
+      "note": "statement.md exists."
+    },
+    {
+      "id": "QG3",
+      "severity": "required",
+      "status": "pass",
+      "note": "rubric.md exists."
+    },
+    {
+      "id": "QG4",
+      "severity": "warning",
+      "status": "review",
+      "note": "Manual attestation required."
+    }
+  ],
+  "rubric_checks": [],
+  "llm_audit_checks": [],
+  "overall_status": "review"
+}

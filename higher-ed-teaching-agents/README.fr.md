@@ -1,0 +1,165 @@
+# Higher Ed Teaching Agents
+
+> [English version](README.md)
+
+Une boîte à outils IA pour les enseignants en informatique. Décrivez ce dont vous avez besoin — un examen, un TP, un cours, une session de correction — et Claude génère pour vous des artefacts pédagogiques complets et validés.
+
+---
+
+## Quel problème cela résout-il ?
+
+Rédiger un examen rigoureux prend des heures : concevoir les questions, construire le barème, écrire le corrigé, préparer la suite de tests, vérifier la cohérence de l'ensemble. Ce projet automatise ce pipeline. Vous décrivez votre intention pédagogique ; Claude fait le reste et valide le résultat avant de vous le remettre.
+
+---
+
+## Ce que vous obtenez
+
+Une seule commande `/enseignement` dans Claude Code qui pilote 19 agents spécialisés à travers 13 pipelines :
+
+| Vous dites | Claude produit |
+|---|---|
+| "Crée un examen L3 sur les appels système POSIX, 2h" | Énoncé, barème, corrigé, solution de référence, tests, rapport qualité |
+| "Conçois un TP Python sur le parsing de logs, 3 semaines" | Sujet, jeux de données, solution de référence, oracle de correction, barème |
+| "Corrige ces copies d'étudiants" | Fichiers de preuves par étudiant, notes, audit d'équité |
+| "Crée un cours OS complet, niveau M1, 30h" | Plan de cours, notes de séance, TP, projet, examen, barèmes |
+| "Remanie ce vieux cours — voici les problèmes" | Rapport d'audit, contenu révisé, barèmes mis à jour |
+
+Tous les éléments sont automatiquement validés en cohérence, politique de langue et complétude.
+
+---
+
+## Prérequis
+
+- **[Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview)** — l'assistant IA d'Anthropic pour le terminal (`claude --version` pour vérifier)
+- **Python 3** — bibliothèque standard uniquement, aucune installation `pip` requise
+
+> Si vous n'avez pas encore Claude Code, consultez le [guide d'installation](https://docs.anthropic.com/en/docs/claude-code/getting-started).
+
+---
+
+## Démarrage rapide (5 minutes)
+
+```bash
+# 1. Cloner le projet
+git clone https://github.com/<votre-compte>/higher-ed-teaching-agents ~/.claude/higher-ed-teaching-agents
+
+# 2. Installer la commande /enseignement (une seule fois)
+cd ~/.claude/higher-ed-teaching-agents
+bash install.sh
+
+# 3. Créer un dossier de travail pour votre cours ou examen
+mkdir -p ~/Documents/enseignement/mon-premier-examen
+cd ~/Documents/enseignement/mon-premier-examen
+
+# 4. Ouvrir Claude Code
+claude
+```
+
+Puis saisissez :
+
+```
+/enseignement Crée un examen de niveau L3 sur les appels système POSIX.
+Durée 2h. Les étudiants n'ont pas accès à Internet.
+```
+
+Claude posera des questions de clarification si nécessaire, puis génèrera tous les fichiers dans votre dossier courant.
+
+**Guide complet pas à pas avec dépannage et exemples --> [GETTING_STARTED.fr.md](GETTING_STARTED.fr.md)**
+
+---
+
+## Ce qui est généré
+
+```
+mon-premier-examen/
+├── mission.json          # Spécification pédagogique (source de vérité)
+├── statement.md          # Sujet remis aux étudiants (français)
+├── statement.en.md       # Version anglaise
+├── rubric.md             # Barème de correction (français)
+├── rubric.en.md          # Version anglaise
+├── teacher-notes.md      # Plan de correction
+├── reference/            # Solution de référence et fichiers de compilation
+│   ├── solution.c
+│   └── Makefile
+├── tests/                # Suite de tests automatisés
+│   └── test-matrix.md
+├── quality-report.json   # Validation de cohérence (pass / review / fail)
+├── language-report.json  # Vérification de la politique de langue
+└── run-manifest.json     # Trace de run pour la reproductibilité
+```
+
+---
+
+## Les 13 pipelines
+
+| Pipeline | Ce qu'il fait | Automatisé |
+|---|---|---|
+| `create-exam` | Examen générique pour tout format (écrit, machine, oral, à emporter) | o |
+| `c-posix-exam-end-to-end` | Examen machine C/POSIX complet avec corrigé et suite de tests | o |
+| `python-tp-correction-end-to-end` | Correction d'un TP Python avec fichiers de preuves et test de performance de stabilité | o |
+| `create-course` | Cours complet : plan, notes de séance, TP, projet, évaluations | o |
+| `create-tp` | Séance de TP avec jeux de données, solution de référence et oracle | o |
+| `redesign-existing-course` | Audit et réécriture d'un cours existant | o |
+| `evaluate-project` | Correction de projets à jalons selon un protocole basé sur les preuves | o |
+| `evaluate-submissions` | Correction d'un lot de copies étudiantes | o |
+| `reskilling-program-design` | Adapter un contenu pour des apprenants adultes ou une formation professionnelle | o |
+| `create-figures` | Générer des figures pédagogiques (SVG, TikZ, PlantUML, ASCII) | o |
+| `validate-exam-production` | Porte qualité finale avant distribution de l'examen | o |
+| `validate-course-production` | Porte qualité finale avant publication du cours | o |
+| `benchmark-correction-stability` | Tester la stabilité de la correction sur plusieurs runs | o |
+
+---
+
+## Utilisation de la langue
+
+| Élément | Langue |
+|---|---|
+| Énoncés, barèmes, cours, retours | **Français** |
+| Code source, commentaires, tests | **Anglais** |
+| Versions compagnons (`.en.md`) | **Anglais** |
+
+Appliquée automatiquement. Le public principal est francophone ; tous les éléments de code sont en anglais pour la réutilisation internationale.
+
+---
+
+## Niveaux académiques supportés
+
+| Code | Correspond à |
+|---|---|
+| `L1` | Première année de licence |
+| `L2` | Deuxième année de licence |
+| `L3` | Troisième année de licence / 1ère année d'école d'ingénieurs |
+| `M1` | Première année de master / 2ème année d'école d'ingénieurs |
+| `M2` | Deuxième année de master / 3ème année d'école d'ingénieurs |
+| `professional` | Formation continue / reconversion professionnelle |
+
+---
+
+## Structure du projet
+
+```
+higher-ed-teaching-agents/
+├── orchestrator/          # Compétence d'entrée chargée par /enseignement
+├── skills/                # 19 compétences Claude spécialisées (un SKILL.md chacune)
+├── workflows/             # 13 pipelines (WORKFLOW.md + workflow-spec.json chacun)
+├── shared/                # Politiques partagées : langue, barème, qualité, reproductibilité
+├── tools/                 # 9 outils Python de validation (aucune dépendance externe)
+├── examples/              # 2 exemples complets + 5 exemples illustratifs
+├── install.sh             # Installe les commandes /enseignement et /teaching
+├── GETTING_STARTED.fr.md  # Guide débutant (français)
+└── GETTING_STARTED.md     # Guide débutant (anglais)
+```
+
+---
+
+## État actuel
+
+Ce dépôt est en construction active et actuellement en bêta publique.
+Les PR externes ne sont pas encore acceptées.
+L'ouverture au signalement d'issues pourra être activée plus tard, une fois la structure stabilisée.
+
+---
+
+## Licence
+
+MIT — voir [LICENSE](LICENSE).

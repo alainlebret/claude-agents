@@ -1,0 +1,113 @@
+{
+  "workflow_id": "create-course",
+  "description": "Create rigorous course material for a full module or semester: lecture notes, lab sessions, a project, and assessment instruments, all sequenced and pedagogically coherent.",
+  "input_contract": [
+    "mission.json"
+  ],
+  "required_skills": [
+    "pedagogical-mission-framer",
+    "course-writer",
+    "rubric-builder",
+    "scientific-and-pedagogical-auditor"
+  ],
+  "optional_skills": [
+    "tp-lab-designer",
+    "project-fil-rouge-designer",
+    "exam-and-assessment-designer",
+    "pedagogical-figure-designer",
+    "domain-context-scenario-builder",
+    "language-and-terminology-governor",
+    "orchestration-policy-enforcer"
+  ],
+  "execution_order": [
+    "pedagogical-mission-framer",
+    "course-writer",
+    "rubric-builder",
+    "scientific-and-pedagogical-auditor"
+  ],
+  "optional_extensions": {
+    "tp-lab-designer": "Run after course-writer to design hands-on lab sessions for each practical session.",
+    "project-fil-rouge-designer": "Run after course-writer when the course includes a multi-week capstone project.",
+    "exam-and-assessment-designer": "Run after rubric-builder to produce a formal summative assessment.",
+    "pedagogical-figure-designer": "Run after course-writer to generate diagrams, architecture maps, or flow charts.",
+    "domain-context-scenario-builder": "Run after course-writer to embed examples in a professional sector scenario.",
+    "language-and-terminology-governor": "Run as first step when language_mode is 'primary-with-secondary-companions'.",
+    "orchestration-policy-enforcer": "Run as last step to verify all policy requirements are met."
+  },
+  "artifacts_expected": [
+    "mission.json",
+    "course-plan.md",
+    "rubric.md",
+    "quality-report.json",
+    "run-manifest.json"
+  ],
+  "artifacts_optional": [
+    "lecture-notes/",
+    "labs/",
+    "project-spec.md",
+    "assessment.md",
+    "figures/"
+  ],
+  "quality_gates": [
+    {
+      "id": "QG1",
+      "label": "mission-present",
+      "check": "mission.json exists with title, level, duration, and learning_outcomes",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "mission.json"
+      }
+    },
+    {
+      "id": "QG2",
+      "label": "course-plan-present",
+      "check": "course-plan.md exists with at least one session described",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "course-plan.md"
+      }
+    },
+    {
+      "id": "QG3",
+      "label": "rubric-present",
+      "check": "rubric.md exists with criteria aligned to learning_outcomes",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "rubric.md"
+      }
+    },
+    {
+      "id": "QG4",
+      "label": "workload-realistic",
+      "check": "scientific-and-pedagogical-auditor confirmed workload is realistic for the stated level and duration",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    },
+    {
+      "id": "QG5",
+      "label": "audit-go-nogo",
+      "check": "scientific-and-pedagogical-auditor issued a go/no-go with no unresolved critical defects",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    }
+  ],
+  "human_review_required_if": [
+    "quality report overall_status is review or fail",
+    "learning outcomes are not observable or measurable",
+    "workload exceeds stated duration by more than 20%"
+  ],
+  "language_constraints": {
+    "must_follow_mission_language": true,
+    "must_reject_mixed_language_outputs": true,
+    "must_apply_terminology_glossary": true,
+    "must_emit_language_report": true
+  },
+  "skip_conditions": {
+    "pedagogical-mission-framer": "Skip if mission.json already exists, passes validate_mission.py, and all required fields are filled."
+  }
+}

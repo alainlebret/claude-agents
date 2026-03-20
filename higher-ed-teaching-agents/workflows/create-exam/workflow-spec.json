@@ -1,0 +1,120 @@
+{
+  "workflow_id": "create-exam",
+  "description": "Produce a rigorous, feasible, and gradeable assessment aligned with an existing course or training module. Covers written, machine, take-home, and oral exam formats.",
+  "input_contract": [
+    "mission.json"
+  ],
+  "required_skills": [
+    "pedagogical-mission-framer",
+    "exam-and-assessment-designer",
+    "rubric-builder",
+    "scientific-and-pedagogical-auditor"
+  ],
+  "optional_skills": [
+    "project-innovation-engine",
+    "domain-context-scenario-builder",
+    "reference-code-engineer",
+    "test-and-oracle-builder",
+    "dataset-and-input-factory",
+    "pedagogical-figure-designer",
+    "language-and-terminology-governor",
+    "orchestration-policy-enforcer"
+  ],
+  "execution_order": [
+    "pedagogical-mission-framer",
+    "exam-and-assessment-designer",
+    "rubric-builder",
+    "scientific-and-pedagogical-auditor"
+  ],
+  "optional_extensions": {
+    "project-innovation-engine": "Run before exam-and-assessment-designer when the instructor has no exam topic yet and needs original, anti-cheat scenario ideas.",
+    "domain-context-scenario-builder": "Run after exam-and-assessment-designer when the exam needs to be embedded in a credible professional or sector-specific narrative.",
+    "reference-code-engineer": "Run when evaluation_mode is 'machine exam' and a reference solution must be produced.",
+    "test-and-oracle-builder": "Run after reference-code-engineer when automated grading or test oracles are required.",
+    "dataset-and-input-factory": "Run after test-and-oracle-builder when the exam requires synthetic datasets, input files, or benchmark data.",
+    "pedagogical-figure-designer": "Run when the exam subject requires diagrams, memory maps, or architecture figures.",
+    "language-and-terminology-governor": "Run as first step when language_mode is 'primary-with-secondary-companions' to enforce bilingual constraints.",
+    "orchestration-policy-enforcer": "Run as last step on any non-trivial workflow to verify all policy requirements are met."
+  },
+  "artifacts_expected": [
+    "mission.json",
+    "statement.md",
+    "rubric.md",
+    "teacher-notes.md",
+    "quality-report.json",
+    "run-manifest.json"
+  ],
+  "artifacts_optional": [
+    "statement.en.md",
+    "rubric.en.md",
+    "reference/BUILD.md",
+    "reference/Makefile",
+    "tests/test-matrix.md"
+  ],
+  "quality_gates": [
+    {
+      "id": "QG1",
+      "label": "mission-present",
+      "check": "mission.json exists and contains title, level, learning_outcomes, duration, evaluation_mode",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "mission.json"
+      }
+    },
+    {
+      "id": "QG2",
+      "label": "statement-present",
+      "check": "statement.md exists and is non-empty",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "statement.md"
+      }
+    },
+    {
+      "id": "QG3",
+      "label": "rubric-present",
+      "check": "rubric.md exists with at least one criterion and a total point value",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "rubric.md"
+      }
+    },
+    {
+      "id": "QG4",
+      "label": "teacher-notes-present",
+      "check": "teacher-notes.md exists with correction outline or answer key",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "teacher-notes.md"
+      }
+    },
+    {
+      "id": "QG5",
+      "label": "audit-go-nogo",
+      "check": "scientific-and-pedagogical-auditor issued a go/no-go judgment with no unresolved critical defects",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    }
+  ],
+  "human_review_required_if": [
+    "quality report overall_status is review or fail",
+    "scientific-and-pedagogical-auditor reports critical defects",
+    "rubric total points cannot be computed unambiguously",
+    "statement contains assessed content not present in mission prerequisites or learning_outcomes",
+    "language report overall_status is review and language_mode is primary-with-secondary-companions"
+  ],
+  "language_constraints": {
+    "must_follow_mission_language": true,
+    "must_reject_mixed_language_outputs": true,
+    "must_apply_terminology_glossary": true,
+    "must_emit_language_report": true
+  },
+  "skip_conditions": {
+    "pedagogical-mission-framer": "Skip if mission.json already exists, passes validate_mission.py, and all required fields are filled."
+  }
+}

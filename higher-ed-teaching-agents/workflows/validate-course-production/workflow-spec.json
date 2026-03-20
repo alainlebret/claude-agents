@@ -1,0 +1,92 @@
+{
+  "workflow_id": "validate-course-production",
+  "description": "Validate all course artifacts before publication: scientific accuracy, pedagogical coherence, workload realism, language consistency, and completeness of all required materials.",
+  "input_contract": [
+    "mission.json"
+  ],
+  "required_skills": [
+    "scientific-and-pedagogical-auditor",
+    "orchestration-policy-enforcer"
+  ],
+  "optional_skills": [
+    "language-and-terminology-governor",
+    "evaluation-and-quality-harness"
+  ],
+  "execution_order": [
+    "scientific-and-pedagogical-auditor",
+    "orchestration-policy-enforcer"
+  ],
+  "optional_extensions": {
+    "language-and-terminology-governor": "Run before scientific-and-pedagogical-auditor when language_mode is 'primary-with-secondary-companions' to catch terminology drift across sessions.",
+    "evaluation-and-quality-harness": "Run after scientific-and-pedagogical-auditor to programmatically verify that all referenced lab and exam artifacts are present and consistent."
+  },
+  "artifacts_expected": [
+    "mission.json",
+    "course-plan.md",
+    "validation-report.md",
+    "quality-report.json",
+    "run-manifest.json"
+  ],
+  "artifacts_optional": [
+    "language-report.json",
+    "lecture-notes/",
+    "labs/",
+    "rubric.md"
+  ],
+  "quality_gates": [
+    {
+      "id": "QG1",
+      "label": "course-plan-complete",
+      "check": "course-plan.md exists with all sessions described, durations stated, and prerequisites listed",
+      "type": "artifact_exists",
+      "severity": "required",
+      "params": {
+        "path": "course-plan.md"
+      }
+    },
+    {
+      "id": "QG2",
+      "label": "learning-outcomes-observable",
+      "check": "all learning_outcomes in mission.json use observable verbs and are mapped to at least one assessment",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    },
+    {
+      "id": "QG3",
+      "label": "no-critical-defects",
+      "check": "scientific-and-pedagogical-auditor found no unresolved critical defects",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    },
+    {
+      "id": "QG4",
+      "label": "workload-validated",
+      "check": "auditor confirmed total student workload is realistic for the stated level and duration",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    },
+    {
+      "id": "QG5",
+      "label": "policy-gate-passed",
+      "check": "orchestration-policy-enforcer confirmed all mandatory artifacts and policies are satisfied",
+      "type": "manual_attestation",
+      "severity": "warning",
+      "params": {}
+    }
+  ],
+  "human_review_required_if": [
+    "quality report overall_status is review or fail",
+    "auditor found any critical defect regardless of status",
+    "workload exceeds stated duration by more than 20%",
+    "language report overall_status is review"
+  ],
+  "language_constraints": {
+    "must_follow_mission_language": true,
+    "must_reject_mixed_language_outputs": true,
+    "must_apply_terminology_glossary": true,
+    "must_emit_language_report": true
+  }
+}

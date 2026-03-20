@@ -1,0 +1,6 @@
+{
+  "case_id": "example-case",
+  "goal": "Validate a workflow on a fixed brief",
+  "inputs": [],
+  "expected_artifacts": []
+}
