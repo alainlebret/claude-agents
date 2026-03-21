@@ -1,0 +1,42 @@
+{
+  "title": "SQL lab: relational database querying and schema design",
+  "audience": "L2 computer science students — databases course",
+  "level": "L2",
+  "context": "Databases course — first semester. Students have completed the relational model lecture (entities, relations, keys, normal forms). This lab consolidates SQL querying and basic schema design.",
+  "duration": "3 sessions of 2h",
+  "evaluation_mode": "tp",
+  "prerequisites": [
+    "Relational model concepts (tables, primary keys, foreign keys)",
+    "Basic set theory and Boolean logic",
+    "No prior SQL experience required"
+  ],
+  "learning_outcomes": [
+    "Write SELECT queries with WHERE, JOIN, GROUP BY, and HAVING",
+    "Use aggregate functions (COUNT, SUM, AVG, MAX, MIN)",
+    "Create and populate tables with CREATE TABLE and INSERT",
+    "Design a normalized schema from a written specification",
+    "Identify and fix common schema anomalies"
+  ],
+  "constraints": [
+    "PostgreSQL 15 or SQLite 3 — standard SQL only",
+    "No stored procedures or triggers",
+    "All queries must be reproducible from the provided dataset"
+  ],
+  "deliverables": [
+    "schema.sql — CREATE TABLE statements",
+    "queries.sql — answered exercises with one query per question",
+    "lab-report.md — schema design justification and observations"
+  ],
+  "language": "fr",
+  "audience_language": "fr",
+  "artifact_language_map": {
+    "tp": "fr",
+    "statement": "fr",
+    "rubric": "fr",
+    "feedback": "fr",
+    "code": "en",
+    "code_comments": "en",
+    "tests": "en"
+  },
+  "language_mode": "single"
+}

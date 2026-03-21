@@ -1,0 +1,45 @@
+{
+  "title": "Embedded systems lab: bare-metal programming on ARM Cortex-M",
+  "audience": "M1 computer science and electronics students — embedded systems track",
+  "level": "M1",
+  "context": "Embedded systems course — second semester. Students have completed a microcontroller architecture lecture and a C programming refresher. This lab is a 4-session hands-on practical.",
+  "duration": "4 sessions of 3h",
+  "evaluation_mode": "tp",
+  "prerequisites": [
+    "C programming (pointers, structs, bit manipulation)",
+    "Basic digital electronics (GPIO, timers, interrupts)",
+    "Familiarity with a cross-compilation toolchain (GCC ARM)"
+  ],
+  "learning_outcomes": [
+    "Configure GPIO pins and control LEDs and buttons without an OS",
+    "Set up a hardware timer and handle interrupts in C",
+    "Use UART to send debug output from a microcontroller",
+    "Read a datasheet section and map registers to C volatile pointers",
+    "Build and flash a bare-metal binary with a Makefile"
+  ],
+  "constraints": [
+    "No RTOS or HAL library — direct register access only",
+    "Target board: STM32F4 Discovery (or equivalent Cortex-M4)",
+    "Toolchain: arm-none-eabi-gcc",
+    "Code must compile without warnings with -Wall -Wextra"
+  ],
+  "deliverables": [
+    "main.c — bare-metal application source",
+    "startup.s — minimal startup assembly file",
+    "linker.ld — linker script",
+    "Makefile — with flash and clean targets",
+    "lab-report.md — observations and answers to questions"
+  ],
+  "language": "fr",
+  "audience_language": "fr",
+  "artifact_language_map": {
+    "tp": "fr",
+    "statement": "fr",
+    "rubric": "fr",
+    "feedback": "fr",
+    "code": "en",
+    "code_comments": "en",
+    "tests": "en"
+  },
+  "language_mode": "single"
+}

@@ -29,14 +29,14 @@
       "expected_language": "en",
       "detected_language": "unknown",
       "status": "pass",
-      "note": "Language appears consistent."
+      "note": "Language declared by filename convention; heuristic inconclusive (technical content)."
     },
     {
       "artifact": "rubric.en.md",
       "expected_language": "en",
       "detected_language": "unknown",
       "status": "pass",
-      "note": "Language appears consistent."
+      "note": "Language declared by filename convention; heuristic inconclusive (technical content)."
     }
   ],
   "overall_status": "pass"

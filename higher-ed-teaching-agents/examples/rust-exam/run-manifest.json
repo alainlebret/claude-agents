@@ -1,5 +1,5 @@
 {
-  "run_id": "RUN-RUST-EXAM-END-TO-END-20260320T180640Z",
+  "run_id": "RUN-RUST-EXAM-END-TO-END-20260321T082423Z",
   "workflow_id": "rust-exam-end-to-end",
   "skills_used": [
     "pedagogical-mission-framer",
@@ -110,5 +110,5 @@
     }
   ],
   "status": "review",
-  "completed_at": "2026-03-20T18:06:40Z"
+  "completed_at": "2026-03-21T08:24:23Z"
 }

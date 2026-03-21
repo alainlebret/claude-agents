@@ -1,5 +1,5 @@
 {
-  "run_id": "RUN-CPP-EXAM-END-TO-END-20260320T175822Z",
+  "run_id": "RUN-CPP-EXAM-END-TO-END-20260321T082420Z",
   "workflow_id": "cpp-exam-end-to-end",
   "skills_used": [
     "pedagogical-mission-framer",
@@ -126,5 +126,5 @@
     }
   ],
   "status": "review",
-  "completed_at": "2026-03-20T17:58:22Z"
+  "completed_at": "2026-03-21T08:24:20Z"
 }

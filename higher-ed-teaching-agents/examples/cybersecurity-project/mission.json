@@ -1,12 +1,42 @@
 {
   "title": "Cybersecurity mini-project: log triage and IOC extraction",
+  "audience": "M1 computer science students — cybersecurity track",
   "level": "M1",
-  "format": "project",
-  "learning_objectives": [
-    "Parse security logs",
-    "Extract indicators of compromise",
-    "Assign alert severity",
-    "Produce an analyst-facing summary"
+  "context": "Cybersecurity course — threat analysis and incident response module. Students have completed introductory network security and Linux fundamentals.",
+  "duration": "2 weeks",
+  "evaluation_mode": "project",
+  "prerequisites": [
+    "Basic Python or scripting knowledge",
+    "Familiarity with log formats (syslog, Apache, etc.)",
+    "Introductory network security concepts (IP, DNS, hashing)"
   ],
-  "domain": "cybersecurity"
+  "learning_outcomes": [
+    "Parse structured and semi-structured security logs",
+    "Extract indicators of compromise (IPs, domains, hashes)",
+    "Assign alert severity using rule-based scoring",
+    "Produce an analyst-facing triage summary report"
+  ],
+  "constraints": [
+    "No external threat-intelligence API calls",
+    "Must handle malformed log lines gracefully",
+    "Output must be human-readable plain text or JSON"
+  ],
+  "deliverables": [
+    "parser module",
+    "IOC extraction module",
+    "scoring module",
+    "summary report generator"
+  ],
+  "domain": "cybersecurity",
+  "language": "fr",
+  "audience_language": "fr",
+  "artifact_language_map": {
+    "statement": "fr",
+    "rubric": "fr",
+    "feedback": "fr",
+    "code": "en",
+    "code_comments": "en",
+    "tests": "en"
+  },
+  "language_mode": "single"
 }

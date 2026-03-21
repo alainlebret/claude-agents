@@ -1,0 +1,44 @@
+{
+  "title": "Introduction to Python programming",
+  "audience": "L1 computer science students — first programming course",
+  "level": "L1",
+  "context": "First-semester introductory programming course. No prior coding experience assumed. Python is used as the teaching language for algorithmic thinking and problem decomposition.",
+  "duration": "12 weeks",
+  "evaluation_mode": "take-home",
+  "prerequisites": [
+    "Basic computer literacy",
+    "High-school level mathematics"
+  ],
+  "learning_outcomes": [
+    "Write, run, and debug simple Python programs",
+    "Use variables, conditionals, loops, and functions",
+    "Manipulate lists, strings, and dictionaries",
+    "Decompose a problem into functions and test them",
+    "Read and produce basic file I/O"
+  ],
+  "constraints": [
+    "Standard library only — no third-party packages",
+    "Python 3.10 or later",
+    "All code must include docstrings for functions"
+  ],
+  "deliverables": [
+    "Weekly lab exercises (12 sessions)",
+    "Mid-term practical exam",
+    "Final mini-project with written report"
+  ],
+  "language": "fr",
+  "audience_language": "fr",
+  "artifact_language_map": {
+    "course": "fr",
+    "td": "fr",
+    "tp": "fr",
+    "statement": "fr",
+    "rubric": "fr",
+    "feedback": "fr",
+    "slides": "fr",
+    "code": "en",
+    "code_comments": "en",
+    "tests": "en"
+  },
+  "language_mode": "single"
+}
