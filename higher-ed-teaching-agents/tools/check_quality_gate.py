@@ -110,8 +110,8 @@ def eval_typed_gate(example_dir: Path, gate: dict) -> tuple[str, str]:
         if not isinstance(path, str) or not path:
             return "review", "Missing params.path for artifact_exists."
         full, err = safe_join(example_dir, path)
-        if err:
-            return "fail", err
+        if err or full is None:
+            return "fail", err or f"Path resolution failed for {path}."
         return ("pass", f"{path} exists.") if full.exists() else ("fail", f"{path} is missing.")
 
     if gate_type == "directory_nonempty":
@@ -119,8 +119,8 @@ def eval_typed_gate(example_dir: Path, gate: dict) -> tuple[str, str]:
         if not isinstance(path, str) or not path:
             return "review", "Missing params.path for directory_nonempty."
         full, err = safe_join(example_dir, path)
-        if err:
-            return "fail", err
+        if err or full is None:
+            return "fail", err or f"Path resolution failed for {path}."
         if not full.exists():
             return "fail", f"{path} is missing."
         if not full.is_dir():
@@ -135,8 +135,8 @@ def eval_typed_gate(example_dir: Path, gate: dict) -> tuple[str, str]:
         if not isinstance(path, str) or not isinstance(field, str):
             return "review", "json_field_equals requires params.path and params.field."
         full, err = safe_join(example_dir, path)
-        if err:
-            return "fail", err
+        if err or full is None:
+            return "fail", err or f"Path resolution failed for {path}."
         if not full.exists():
             return "fail", f"{path} is missing."
         try:
@@ -158,8 +158,8 @@ def eval_typed_gate(example_dir: Path, gate: dict) -> tuple[str, str]:
         if not isinstance(path, str) or not isinstance(field, str) or not isinstance(max_value, (int, float)):
             return "review", "threshold_max requires params.path, params.field, and numeric params.max."
         full, err = safe_join(example_dir, path)
-        if err:
-            return "fail", err
+        if err or full is None:
+            return "fail", err or f"Path resolution failed for {path}."
         if not full.exists():
             return "fail", f"{path} is missing."
         try:
@@ -323,8 +323,13 @@ def main():
         "overall_status": overall_status,
     }
 
-    Path(args.output).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    out = Path(args.output)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
+
+    if overall_status == "fail":
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import argparse
 import json
+import sys
 from pathlib import Path
 from datetime import datetime, timezone
 import shutil
@@ -35,6 +36,7 @@ def main():
     parser.add_argument("--workflow", required=True)
     parser.add_argument("--example", required=True)
     parser.add_argument("--workflow-spec", required=True)
+    parser.add_argument("--timeout", type=int, default=300, help="Timeout in seconds for subprocess calls")
     args = parser.parse_args()
 
     example_dir = Path(args.example).resolve()
@@ -103,13 +105,18 @@ def main():
         })
 
     # Evaluate quality gates through the shared gate engine.
-    subprocess.run([
-        "python3",
-        str(Path(__file__).resolve().parents[1] / "tools" / "check_quality_gate.py"),
-        "--example", str(example_dir),
-        "--execution-plan", str(run_dir / "execution-plan.json"),
-        "--output", str(run_dir / "quality-report.json"),
-    ], check=True, timeout=300)
+    try:
+        subprocess.run([
+            sys.executable,
+            str(Path(__file__).resolve().parents[1] / "tools" / "check_quality_gate.py"),
+            "--example", str(example_dir),
+            "--execution-plan", str(run_dir / "execution-plan.json"),
+            "--output", str(run_dir / "quality-report.json"),
+        ], check=True, timeout=args.timeout)
+    except subprocess.TimeoutExpired:
+        raise SystemExit(f"check_quality_gate.py timed out after {args.timeout}s.")
+    except subprocess.CalledProcessError as exc:
+        raise SystemExit(f"check_quality_gate.py exited with code {exc.returncode}.")
     quality = json.loads((run_dir / "quality-report.json").read_text(encoding="utf-8"))
 
     # finalize manifest

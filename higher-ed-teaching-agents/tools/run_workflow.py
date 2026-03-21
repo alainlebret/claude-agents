@@ -1,21 +1,29 @@
 #!/usr/bin/env python3
 import argparse
 import json
+import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-
-def run(cmd):
-    print("$", " ".join(str(x) for x in cmd))
-    subprocess.run(cmd, check=True, timeout=300)
 
 def main():
     parser = argparse.ArgumentParser(description="Run a local orchestration scaffold for an example workflow.")
     parser.add_argument("--workflow", required=True, help="Workflow directory name")
     parser.add_argument("--example", required=True, help="Example directory path")
     parser.add_argument("--simulate-run-dir", action="store_true", help="Also create an isolated run directory with logs and final report")
+    parser.add_argument("--timeout", type=int, default=300, help="Timeout in seconds for each tool invocation (default: 300)")
     args = parser.parse_args()
+
+    def run(cmd):
+        print("$", " ".join(str(x) for x in cmd))
+        try:
+            subprocess.run(cmd, check=True, timeout=args.timeout)
+        except subprocess.TimeoutExpired:
+            raise SystemExit(f"Command timed out after {args.timeout}s: {' '.join(str(x) for x in cmd)}")
+        except subprocess.CalledProcessError as exc:
+            raise SystemExit(f"Command exited with code {exc.returncode}: {' '.join(str(x) for x in cmd)}")
 
     example_dir = Path(args.example).resolve()
     workflow_spec = ROOT / "workflows" / args.workflow / "workflow-spec.json"
@@ -28,13 +36,13 @@ def main():
 
     # Pre-flight: validate mission.json structure and semantics
     run([
-        "python3", str(ROOT / "tools" / "validate_mission.py"),
+        sys.executable, str(ROOT / "tools" / "validate_mission.py"),
         "--mission", str(mission),
     ])
 
     # Pre-flight: validate workflow-spec.json schema and skill references
     run([
-        "python3", str(ROOT / "tools" / "validate_artifact.py"),
+        sys.executable, str(ROOT / "tools" / "validate_artifact.py"),
         "--file", str(workflow_spec),
         "--type", "workflow-spec",
     ])
@@ -45,28 +53,28 @@ def main():
     language_report = example_dir / "language-report.json"
 
     run([
-        "python3", str(ROOT / "tools" / "build_execution_plan.py"),
+        sys.executable, str(ROOT / "tools" / "build_execution_plan.py"),
         "--workflow-spec", str(workflow_spec),
         "--mission", str(mission),
         "--output", str(execution_plan),
     ])
 
     run([
-        "python3", str(ROOT / "tools" / "check_quality_gate.py"),
+        sys.executable, str(ROOT / "tools" / "check_quality_gate.py"),
         "--example", str(example_dir),
         "--execution-plan", str(execution_plan),
         "--output", str(quality_report),
     ])
 
     run([
-        "python3", str(ROOT / "tools" / "check_language_policy.py"),
+        sys.executable, str(ROOT / "tools" / "check_language_policy.py"),
         "--example", str(example_dir),
         "--mission", str(mission),
         "--output", str(language_report),
     ])
 
     run([
-        "python3", str(ROOT / "tools" / "finalize_run.py"),
+        sys.executable, str(ROOT / "tools" / "finalize_run.py"),
         "--workflow-spec", str(workflow_spec),
         "--execution-plan", str(execution_plan),
         "--example", str(example_dir),
@@ -76,7 +84,7 @@ def main():
 
     if args.simulate_run_dir:
         run([
-            "python3", str(ROOT / "tools" / "simulate_multi_agent_run.py"),
+            sys.executable, str(ROOT / "tools" / "simulate_multi_agent_run.py"),
             "--workflow", args.workflow,
             "--example", str(example_dir),
             "--workflow-spec", str(workflow_spec),
@@ -87,11 +95,10 @@ def main():
             raise SystemExit(f"No run directories found in {runs_root}")
         latest = run_entries[-1]
         # copy language report into run directory (only if it was produced)
-        import shutil
         if language_report.exists():
             shutil.copy2(language_report, latest / "language-report.json")
         run([
-            "python3", str(ROOT / "tools" / "render_final_report.py"),
+            sys.executable, str(ROOT / "tools" / "render_final_report.py"),
             "--run-dir", str(latest),
         ])
 

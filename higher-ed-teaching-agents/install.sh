@@ -18,6 +18,14 @@ fi
 # Créer ~/.claude/commands/ si absent
 mkdir -p "$COMMANDS_DIR"
 
+# Sauvegarder les commandes existantes avant écrasement
+for cmd in enseignement teaching; do
+  if [ -f "$COMMANDS_DIR/${cmd}.md" ]; then
+    cp "$COMMANDS_DIR/${cmd}.md" "$COMMANDS_DIR/${cmd}.md.bak"
+    echo "Backup saved: $COMMANDS_DIR/${cmd}.md.bak"
+  fi
+done
+
 cat > "$COMMANDS_DIR/enseignement.md" << TEMPLATE
 # Orchestrateur — Higher Ed Teaching Agents
 

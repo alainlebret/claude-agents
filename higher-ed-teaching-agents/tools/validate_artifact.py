@@ -13,7 +13,9 @@ import argparse
 import json
 import re
 import sys
+from functools import lru_cache
 from pathlib import Path
+from typing import Optional
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS_DIR = ROOT / "skills"
@@ -26,10 +28,12 @@ MAX_GATE_TIMEOUT_SEC = 300
 RUN_ID_PATTERN = re.compile(r"^RUN-.+-\d{8}T\d{6}Z(-[0-9a-f]+)?$")
 
 # All known skill names derived from the skills/ directory at validation time.
-def known_skills() -> set:
+# Cached so repeated calls within the same process do not re-scan the filesystem.
+@lru_cache(maxsize=1)
+def known_skills() -> frozenset:
     if not SKILLS_DIR.exists():
-        return set()
-    return {p.name for p in SKILLS_DIR.iterdir() if p.is_dir()}
+        return frozenset()
+    return frozenset(p.name for p in SKILLS_DIR.iterdir() if p.is_dir())
 
 
 # ---------------------------------------------------------------------------
@@ -328,7 +332,7 @@ FILENAME_HINTS = {
 }
 
 
-def infer_type(path: Path) -> str | None:
+def infer_type(path: Path) -> Optional[str]:
     return FILENAME_HINTS.get(path.name)
 
 

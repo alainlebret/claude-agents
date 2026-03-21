@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 import argparse
 import json
+import sys
+import uuid
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -29,7 +31,7 @@ def main():
     if "workflow_id" not in workflow_spec:
         raise SystemExit(f"workflow-spec is missing required field 'workflow_id': {args.workflow_spec}")
 
-    example_dir = Path(args.example)
+    example_dir = Path(args.example).resolve()
 
     artifacts_out = []
     for rel in workflow_spec.get("artifacts_expected", []):
@@ -46,11 +48,13 @@ def main():
                 if quality_status in {"pass", "review", "fail"}:
                     status = quality_status
             except json.JSONDecodeError:
-                # keep fallback status if quality report is unreadable
-                pass
+                print(
+                    f"Warning: {args.quality_report} is invalid JSON — using artifact-presence fallback status.",
+                    file=sys.stderr,
+                )
 
     manifest = {
-        "run_id": f"RUN-{workflow_spec['workflow_id'].upper()}-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
+        "run_id": f"RUN-{workflow_spec['workflow_id'].upper()}-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}-{uuid.uuid4().hex[:8]}",
         "workflow_id": workflow_spec["workflow_id"],
         "skills_used": workflow_spec.get("execution_order", []),
         "artifacts_in": workflow_spec.get("input_contract", []),
