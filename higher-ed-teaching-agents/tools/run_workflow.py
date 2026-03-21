@@ -108,5 +108,12 @@ def main():
     if quality.get("overall_status") == "fail":
         raise SystemExit("Workflow failed quality gates (overall_status=fail).")
 
+    try:
+        language = json.loads(language_report.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        raise SystemExit("Language report missing or invalid after workflow run.")
+    if language.get("overall_status") == "fail":
+        raise SystemExit("Workflow failed language policy checks (overall_status=fail).")
+
 if __name__ == "__main__":
     main()

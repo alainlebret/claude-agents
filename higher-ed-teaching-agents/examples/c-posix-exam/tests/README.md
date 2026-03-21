@@ -13,4 +13,4 @@ Le script compile la référence et vérifie :
 - l’échec contrôlé à l’ouverture du fichier de log ;
 - l’échec contrôlé quand la commande est absente.
 
-Remarque : les tests restent en anglais dans le code et les scripts, conformément à la politique de langue pour les artefacts techniques.
+Remarque : les tests restent en anglais dans le code et les scripts, conformément à la politique de langue pour les livrables techniques.

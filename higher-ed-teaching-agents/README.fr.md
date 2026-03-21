@@ -2,26 +2,26 @@
 
 > [English version](README.md)
 
-Une boîte à outils IA pour les enseignants en informatique. Décrivez ce dont vous avez besoin — un examen, un TP, un cours, une session de correction — et Claude génère pour vous des artefacts pédagogiques complets et validés.
+Une boîte à outils IA pour les enseignants en informatique. Décrivez ce dont vous avez besoin — un examen, un TP, un cours, une session de correction — et Claude génère pour vous des livrables pédagogiques complets et validés.
 
 ---
 
 ## Quel problème cela résout-il ?
 
-Rédiger un examen rigoureux prend des heures : concevoir les questions, construire le barème, écrire le corrigé, préparer la suite de tests, vérifier la cohérence de l'ensemble. Ce projet automatise ce pipeline. Vous décrivez votre intention pédagogique ; Claude fait le reste et valide le résultat avant de vous le remettre.
+Rédiger un examen rigoureux prend des heures : concevoir les questions, construire le barème, écrire le corrigé, préparer la suite de tests, vérifier la cohérence de l'ensemble. Ce projet automatise une séquence de ce type. Vous décrivez votre intention pédagogique ; Claude fait le reste et valide le résultat avant de vous le remettre.
 
 ---
 
 ## Ce que vous obtenez
 
-Une seule commande `/enseignement` dans Claude Code qui pilote 19 agents spécialisés à travers 13 pipelines :
+Une seule commande `/enseignement` dans Claude Code qui pilote 19 agents spécialisés à travers 16 pipelines :
 
 | Vous dites | Claude produit |
 |---|---|
 | "Crée un examen L3 sur les appels système POSIX, 2h" | Énoncé, barème, corrigé, solution de référence, tests, rapport qualité |
 | "Conçois un TP Python sur le parsing de logs, 3 semaines" | Sujet, jeux de données, solution de référence, oracle de correction, barème |
 | "Corrige ces copies d'étudiants" | Fichiers de preuves par étudiant, notes, audit d'équité |
-| "Crée un cours OS complet, niveau M1, 30h" | Plan de cours, notes de séance, TP, projet, examen, barèmes |
+| "Crée un cours de programmation système Unix complet, niveau M1, 30h" | Plan de cours, notes de séance, TP, projet, examen, barèmes |
 | "Remanie ce vieux cours — voici les problèmes" | Rapport d'audit, contenu révisé, barèmes mis à jour |
 
 Tous les éléments sont automatiquement validés en cohérence, politique de langue et complétude.
@@ -85,16 +85,19 @@ mon-premier-examen/
 │   └── test-matrix.md
 ├── quality-report.json   # Validation de cohérence (pass / review / fail)
 ├── language-report.json  # Vérification de la politique de langue
-└── run-manifest.json     # Trace de run pour la reproductibilité
+└── run-manifest.json     # Trace d'exécution pour la reproductibilité
 ```
 
 ---
 
-## Les 13 pipelines
+## Les 16 pipelines
 
 | Pipeline | Ce qu'il fait | Automatisé |
 |---|---|---|
 | `create-exam` | Examen générique pour tout format (écrit, machine, oral, à emporter) | o |
+| `java-exam-end-to-end` | Examen machine Java complet avec portes de compilation/exécution | o |
+| `rust-exam-end-to-end` | Examen machine Rust complet avec portes de qualité Cargo build/test | o |
+| `cpp-exam-end-to-end` | Examen machine C++ complet avec solution de référence CMake et tests | o |
 | `c-posix-exam-end-to-end` | Examen machine C/POSIX complet avec corrigé et suite de tests | o |
 | `python-tp-correction-end-to-end` | Correction d'un TP Python avec fichiers de preuves et test de performance de stabilité | o |
 | `create-course` | Cours complet : plan, notes de séance, TP, projet, évaluations | o |
@@ -106,7 +109,7 @@ mon-premier-examen/
 | `create-figures` | Générer des figures pédagogiques (SVG, TikZ, PlantUML, ASCII) | o |
 | `validate-exam-production` | Porte qualité finale avant distribution de l'examen | o |
 | `validate-course-production` | Porte qualité finale avant publication du cours | o |
-| `benchmark-correction-stability` | Tester la stabilité de la correction sur plusieurs runs | o |
+| `benchmark-correction-stability` | Tester la stabilité de la correction sur plusieurs exécutions | o |
 
 ---
 
@@ -141,10 +144,10 @@ Appliquée automatiquement. Le public principal est francophone ; tous les élé
 higher-ed-teaching-agents/
 ├── orchestrator/          # Compétence d'entrée chargée par /enseignement
 ├── skills/                # 19 compétences Claude spécialisées (un SKILL.md chacune)
-├── workflows/             # 13 pipelines (WORKFLOW.md + workflow-spec.json chacun)
+├── workflows/             # 16 pipelines (WORKFLOW.md + workflow-spec.json chacun)
 ├── shared/                # Politiques partagées : langue, barème, qualité, reproductibilité
 ├── tools/                 # 9 outils Python de validation (aucune dépendance externe)
-├── examples/              # 2 exemples complets + 5 exemples illustratifs
+├── examples/              # 5 exemples complets + 5 exemples illustratifs
 ├── install.sh             # Installe les commandes /enseignement et /teaching
 ├── GETTING_STARTED.fr.md  # Guide débutant (français)
 └── GETTING_STARTED.md     # Guide débutant (anglais)

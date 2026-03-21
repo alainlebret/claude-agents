@@ -82,7 +82,7 @@ def check_artifacts(example_dir: Path, expected: list[str]) -> tuple[bool, str]:
             missing.append(rel)
     if missing:
         return False, f"Missing: {missing}"
-    return True, "All expected artifacts present."
+    return True, "All expected deliverables present."
 
 
 def get_field(obj, field_path: str):
@@ -241,13 +241,13 @@ def infer_legacy_gate(example_dir: Path, gate: dict, expected: list[str]) -> tup
                 missing.append(rel)
         if missing:
             return "required", "fail", f"Missing for {gate_id}: {missing}"
-        return "required", "pass", f"All referenced artifacts exist for {gate_id}."
+        return "required", "pass", f"All referenced files exist for {gate_id}."
 
     return "warning", "review", "Legacy descriptive gate requires manual attestation."
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Check required workflow artifacts and quality gates.")
+    parser = argparse.ArgumentParser(description="Check required workflow deliverables and quality gates.")
     parser.add_argument("--example", required=True, help="Example package directory")
     parser.add_argument("--execution-plan", required=True, help="Path to execution-plan.json")
     parser.add_argument("--output", required=True, help="Output quality-report.json")

@@ -45,7 +45,7 @@ def main():
     for skill in manifest.get("skills_used", []):
         lines.append(f"- `{skill}`")
     lines.append("")
-    lines.append("## Expected artifacts")
+    lines.append("## Expected deliverables")
     for art in plan.get("artifacts_expected", []):
         marker = "present" if art in manifest.get("artifacts_out", []) else "missing"
         lines.append(f"- `{art}` — {marker}")

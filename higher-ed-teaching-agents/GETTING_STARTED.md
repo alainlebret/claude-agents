@@ -217,6 +217,8 @@ Checks that artifacts are in the correct language (French for pedagogical conten
 }
 ```
 
+A strict terminology rule is also applied on French artifacts: pedagogical Anglicisms (for example `Rubric`, `Learning Outcomes`) trigger `status: "fail"` with suggested replacements (`barème`, `objectifs d'apprentissage`).
+
 A `status: "review"` on a check means the language detector found ambiguous, mixed, or inconsistent signals. Open the file and verify manually. The detector uses distinctive linguistic features, so short files may return `"unknown"`, which is treated as `"review"` and should be checked.
 
 ---
@@ -668,6 +670,10 @@ Open `quality-report.json` and read the `note` field of each check. The most com
 ### Language report shows `"status": "review"`
 
 Open `language-report.json` to see which artifact triggered the warning, then open that file and check manually. The detector is heuristic: a `"detected_language": "unknown"` on a short file triggers `"review"` by design.
+
+### Language report shows `"status": "fail"`
+
+A forbidden term was found in an artifact expected to be French (for example `Rubric`, `Learning Outcomes`). Replace these terms with the French equivalents (`barème`, `objectifs d'apprentissage`), then rerun.
 
 ### Files were generated in the wrong folder
 

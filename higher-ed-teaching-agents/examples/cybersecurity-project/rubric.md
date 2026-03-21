@@ -1,8 +1,8 @@
-# Rubric — Cybersecurity Log Triage
+# Barème — Triage de journaux cybersécurité
 
-- 4 pts: parsing reliability
-- 4 pts: IOC extraction correctness
-- 4 pts: severity scoring consistency
-- 3 pts: analyst summary quality
-- 2 pts: handling malformed or noisy entries
-- 3 pts: code clarity and traceability
+- 4 pts : fiabilité du parsing
+- 4 pts : exactitude de l'extraction des IOC
+- 4 pts : cohérence de la notation de sévérité
+- 3 pts : qualité du résumé analyste
+- 2 pts : gestion des entrées malformées ou bruitées
+- 3 pts : clarté et traçabilité du code

@@ -17,6 +17,11 @@ These scripts provide a disciplined launcher layer and a simulated multi-agent r
 - workflow language constraints
 - selected final artifacts
 
+Language report status:
+- `pass`: expected language detected
+- `review`: ambiguous/mixed language, manual verification required
+- `fail`: forbidden English terminology detected in French pedagogical artifacts
+
 ## Quality gate semantics
 `check_quality_gate.py` evaluates quality gates from `execution-plan.json`.
 

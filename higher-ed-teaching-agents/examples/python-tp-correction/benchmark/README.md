@@ -11,4 +11,4 @@ Ce benchmark vérifie :
 - que le classement reste stable ;
 - que la couche de benchmark signale explicitement une situation à revoir.
 
-Remarque : le script de benchmark reste en anglais dans le code, conformément à la politique de langue pour les artefacts techniques.
+Remarque : le script de benchmark reste en anglais dans le code, conformément à la politique de langue pour les livrables techniques.

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import argparse
 import json
+import re
 from pathlib import Path
 
 # Distinctive French tokens: longer phrases or accented words unlikely to appear in English prose
@@ -19,6 +20,14 @@ ENGLISH_HINTS = [
 ]
 # Accented characters are a strong signal for French
 FRENCH_ACCENTS = set("àâäéèêëîïôùûüç")
+
+# High-signal English terms that should not appear in French pedagogical deliverables.
+# Keep this list narrow to avoid false positives on technical content.
+FRENCH_FORBIDDEN_TERMS = [
+    (re.compile(r"\blearning outcomes?\b", re.IGNORECASE), "objectifs d'apprentissage"),
+    (re.compile(r"\bgrading rubric\b", re.IGNORECASE), "barème de correction"),
+    (re.compile(r"\brubric\b", re.IGNORECASE), "barème"),
+]
 
 def classify_text(text: str) -> str:
     if not text.strip():
@@ -45,6 +54,21 @@ def _lang_from_stem(path: Path) -> str | None:
     return None
 
 
+def find_french_terminology_violations(text: str) -> list[dict]:
+    violations = []
+    for pattern, suggestion in FRENCH_FORBIDDEN_TERMS:
+        matches = pattern.findall(text)
+        if not matches:
+            continue
+        term = matches[0]
+        violations.append({
+            "term": str(term),
+            "count": len(matches),
+            "suggestion": suggestion,
+        })
+    return violations
+
+
 def add_check(checks, path: Path, expected: str):
     if not path.exists():
         checks.append({
@@ -52,7 +76,7 @@ def add_check(checks, path: Path, expected: str):
             "expected_language": expected,
             "detected_language": "missing",
             "status": "review",
-            "note": "Artifact missing."
+            "note": "Required file missing."
         })
         return
     # JSON files are structured data — language classification does not apply
@@ -66,6 +90,21 @@ def add_check(checks, path: Path, expected: str):
         })
         return
     text = path.read_text(encoding="utf-8", errors="replace")
+    if expected == "fr":
+        violations = find_french_terminology_violations(text)
+        if violations:
+            details = ", ".join(
+                f"'{v['term']}' x{v['count']} -> '{v['suggestion']}'"
+                for v in violations
+            )
+            checks.append({
+                "artifact": path.name,
+                "expected_language": expected,
+                "detected_language": "fr",
+                "status": "fail",
+                "note": f"French terminology violation: {details}",
+            })
+            return
     detected = classify_text(text)
     # When heuristic is inconclusive, the filename suffix (e.g. .en.md) is a
     # sufficient language declaration — treat unknown as pass for named companions.
@@ -101,12 +140,12 @@ def main():
 
     checks = []
 
-    # Main pedagogical artifacts
+    # Main pedagogical deliverables
     add_check(checks, example_dir / "statement.md", artifact_map.get("statement", artifact_map.get("exam", default_lang)))
     add_check(checks, example_dir / "rubric.md", artifact_map.get("rubric", default_lang))
     add_check(checks, example_dir / "quality-report.json", artifact_map.get("reports", artifact_map.get("feedback", default_lang)))
 
-    # Optional companion artifacts
+    # Optional companion deliverables
     if (example_dir / "statement.en.md").exists():
         add_check(checks, example_dir / "statement.en.md", artifact_map.get("statement_en", "en"))
     if (example_dir / "rubric.en.md").exists():
@@ -117,7 +156,10 @@ def main():
         "default_language": default_lang,
         "language_mode": mission.get("language_mode", "single"),
         "checks": checks,
-        "overall_status": "pass" if all(c["status"] == "pass" for c in checks) else "review"
+        "overall_status": (
+            "fail" if any(c["status"] == "fail" for c in checks)
+            else ("review" if any(c["status"] == "review" for c in checks) else "pass")
+        ),
     }
 
     Path(args.output).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

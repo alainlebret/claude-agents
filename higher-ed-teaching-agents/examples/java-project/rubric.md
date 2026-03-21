@@ -1,9 +1,9 @@
-# Rubric — Java Inventory Management
+# Barème — Gestion d'inventaire Java
 
-- 3 pts: class structure and encapsulation
-- 4 pts: add/remove/search operations
-- 3 pts: sorting and reporting
-- 3 pts: total value computation
-- 3 pts: separation of responsibilities
-- 2 pts: tests
-- 2 pts: clarity and robustness
+- 3 pts : structure des classes et encapsulation
+- 4 pts : opérations d'ajout/suppression/recherche
+- 3 pts : tri et génération de rapports
+- 3 pts : calcul de la valeur totale
+- 3 pts : séparation des responsabilités
+- 2 pts : tests
+- 2 pts : clarté et robustesse

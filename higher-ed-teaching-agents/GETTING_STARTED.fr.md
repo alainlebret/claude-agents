@@ -117,7 +117,7 @@ Langue : français avec versions compagnons en anglais.
 **Ce qui se passe ensuite :**
 
 1. Claude lit le prompt de l'orchestrateur (chargé depuis votre installation)
-2. Il identifie le bon pipeline (`create-exam`) et les compétences requises
+2. Il identifie le pipeline à exécuter (`create-exam`) et les compétences requises
 3. S'il manque des informations (niveau, durée, public), Claude demande avant de continuer
 4. Il exécute les compétences dans l'ordre : cadrer la mission --> concevoir l'examen --> construire le barème --> auditer --> valider
 5. Les fichiers apparaissent dans votre dossier courant au fur et à mesure
@@ -192,7 +192,7 @@ Vérifie que tous les éléments attendus sont présents et cohérents entre eux
 {
   "overall_status": "pass",
   "programmatic_checks": [
-    { "id": "PC-ARTIFACTS", "status": "pass", "note": "All expected artifacts present." }
+    { "id": "PC-ARTIFACTS", "status": "pass", "note": "All expected deliverables present." }
   ]
 }
 ```
@@ -216,6 +216,10 @@ Vérifie que les éléments sont dans la bonne langue (français pour le contenu
   ]
 }
 ```
+
+Remarque : certaines clés JSON restent en anglais (`artifact`, `artifact_language_map`, etc.) pour préserver la compatibilité des outils.
+
+Le contrôle linguistique applique aussi une règle terminologique stricte sur les livrables français : certains anglicismes pédagogiques (par exemple `Rubric`, `Learning Outcomes`) déclenchent `status: "fail"` avec proposition de remplacement (`barème`, `objectifs d'apprentissage`).
 
 Un `status: "review"` sur une vérification signifie que le détecteur de langue a trouvé un signal ambigu, mixte ou incohérent — ouvrez le fichier et vérifiez manuellement. Le détecteur utilise des marqueurs linguistiques distinctifs ; les fichiers courts peuvent retourner `"unknown"`, ce qui est classé en `"review"` (donc à vérifier).
 
@@ -320,7 +324,7 @@ Prérequis : bases de Python.
 Produit le sujet du TP, des données de test synthétiques, la solution de référence, l'oracle de correction et le barème.
 
 ```
-/enseignement Conçois un TP L3 sur les fonctions fenêtres SQL.
+/enseignement Conçois un TP L3 sur les fonctions SQL.
 Durée 3h. PostgreSQL. Travail individuel.
 Fournis des jeux de données réalistes et une correction automatisée.
 ```
@@ -613,7 +617,7 @@ cp -r ~/.claude/higher-ed-teaching-agents/examples/c-posix-exam ~/Documents/ense
 cd ~/Documents/enseignement/mon-examen
 # Modifiez mission.json pour qu'il corresponde à votre sujet réel
 claude
-/enseignement J'ai adapté le mission.json — régénère tous les artefacts pour ce nouveau sujet d'examen.
+/enseignement J'ai adapté le mission.json — régénère tous les livrables pour ce nouveau sujet d'examen.
 ```
 
 ---
@@ -668,6 +672,10 @@ Ouvrez `quality-report.json` et lisez le champ `note` de chaque vérification. L
 ### Le rapport de langue affiche `"status": "review"`
 
 Ouvrez `language-report.json` pour identifier quel élément a déclenché l'avertissement, puis ouvrez ce fichier et vérifiez manuellement. Le détecteur est heuristique : un `"detected_language": "unknown"` sur un fichier court déclenche `"review"` par prudence.
+
+### Le rapport de langue affiche `"status": "fail"`
+
+Un terme interdit a été détecté dans un livrable attendu en français (ex. `Rubric`, `Learning Outcomes`). Remplacez ces termes par leurs équivalents français (`barème`, `objectifs d'apprentissage`), puis relancez.
 
 ### Les fichiers ont été générés dans le mauvais dossier
 

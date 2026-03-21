@@ -29,9 +29,9 @@ Cet exemple illustre le workflow `c-posix-exam-end-to-end` appliqué à un exame
 
 | Fichier | Outil | Description |
 |---|---|---|
-| `execution-plan.json` | `build_execution_plan.py` | Plan d'exécution : skills dans l'ordre, artefacts attendus |
-| `run-manifest.json` | `finalize_run.py` | Trace de run : skills utilisés, artefacts produits, statut |
-| `quality-report.json` | `check_quality_gate.py` | Résultat des vérifications de présence d'artefacts |
+| `execution-plan.json` | `build_execution_plan.py` | Plan d'exécution : skills dans l'ordre, livrables attendus |
+| `run-manifest.json` | `finalize_run.py` | Trace de run : skills utilisés, livrables produits, statut |
+| `quality-report.json` | `check_quality_gate.py` | Résultat des vérifications de présence des livrables |
 | `language-report.json` | `check_language_policy.py` | Résultat des vérifications de cohérence linguistique |
 
 ### Répertoire `runs/`
@@ -62,7 +62,7 @@ python3 tools/run_workflow.py \
 | Code C, Makefile, commentaires, tests | Anglais (EN) |
 | Versions compagnons (.en.md) | Anglais (EN) |
 
-Définie dans `mission.json → artifact_language_map`.
+Définie dans `mission.json → artifact_language_map` (clé technique conservée pour compatibilité).
 
 ---
 
