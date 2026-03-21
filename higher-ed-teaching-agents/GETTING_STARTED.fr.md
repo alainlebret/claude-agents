@@ -54,7 +54,7 @@ Toute version >= 3.9 convient. Aucun paquet à installer — les outils de valid
 
 **Option A — cloner avec Git :**
 ```bash
-git clone https://github.com/<votre-compte>/higher-ed-teaching-agents ~/.claude/higher-ed-teaching-agents
+git clone https://github.com/alainlebret/claude-agents/higher-ed-teaching-agents ~/.claude/higher-ed-teaching-agents
 ```
 
 **Option B — télécharger l'archive depuis GitHub, puis :**

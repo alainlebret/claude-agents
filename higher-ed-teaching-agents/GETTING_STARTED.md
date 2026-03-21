@@ -54,7 +54,7 @@ Any version ≥ 3.9 works. No packages to install — the validation tools use t
 
 **Option A — clone with git:**
 ```bash
-git clone https://github.com/<your-account>/higher-ed-teaching-agents ~/.claude/higher-ed-teaching-agents
+git clone https://github.com/alainlebret/claude-agents/higher-ed-teaching-agents ~/.claude/higher-ed-teaching-agents
 ```
 
 **Option B — download the archive from GitHub, then:**

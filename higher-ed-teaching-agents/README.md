@@ -41,7 +41,7 @@ All artifacts are automatically validated for coherence, language policy, and co
 
 ```bash
 # 1. Clone the project
-git clone https://github.com/<your-account>/higher-ed-teaching-agents ~/.claude/higher-ed-teaching-agents
+git clone https://github.com/alainlebret/claude-agents/higher-ed-teaching-agents ~/.claude/higher-ed-teaching-agents
 
 # 2. Install the /teaching command (run once)
 cd ~/.claude/higher-ed-teaching-agents

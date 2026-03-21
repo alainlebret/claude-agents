@@ -41,7 +41,7 @@ Tous les éléments sont automatiquement validés en cohérence, politique de la
 
 ```bash
 # 1. Cloner le projet
-git clone https://github.com/<votre-compte>/higher-ed-teaching-agents ~/.claude/higher-ed-teaching-agents
+git clone https://github.com/alainlebret/claude-agents/higher-ed-teaching-agents ~/.claude/higher-ed-teaching-agents
 
 # 2. Installer la commande /enseignement (une seule fois)
 cd ~/.claude/higher-ed-teaching-agents
