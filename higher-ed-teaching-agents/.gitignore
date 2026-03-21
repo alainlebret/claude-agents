@@ -1,10 +1,37 @@
 # Répertoires de runs générés (horodatés, peuvent être volumineux)
 examples/*/runs/
 
+# Artefacts de compilation — C/C++ (CMake)
+examples/*/reference/build/
+*.o
+*.a
+*.so
+*.dylib
+a.out
+
+# Artefacts de compilation — Java
+*.class
+
+# Artefacts de compilation — Rust (Cargo)
+examples/*/reference/target/
+
 # Cache Python
 __pycache__/
+.pytest_cache/
 *.pyc
 *.pyo
+
+# Environnements virtuels Python
+.venv/
+venv/
+env/
+
+# Fichiers de backup (install.sh)
+*.bak
+
+# Variables d'environnement
+.env
+.env.*
 
 # Fichiers système
 .DS_Store

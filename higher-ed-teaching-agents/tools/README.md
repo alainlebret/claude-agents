@@ -3,13 +3,15 @@
 These scripts provide a disciplined launcher layer and a simulated multi-agent run engine.
 
 ## Scripts
-- `build_execution_plan.py`
-- `finalize_run.py`
-- `check_quality_gate.py`
-- `check_language_policy.py`
-- `run_workflow.py`
-- `simulate_multi_agent_run.py`
-- `render_final_report.py`
+- `validate_mission.py` — pre-flight validation of `mission.json`
+- `validate_artifact.py` — schema validation of workflow-spec, execution-plan, run-manifest, quality-report
+- `build_execution_plan.py` — derives `execution-plan.json` from a workflow-spec and mission
+- `check_quality_gate.py` — evaluates quality gates and writes `quality-report.json`
+- `check_language_policy.py` — verifies language consistency across artifacts
+- `finalize_run.py` — produces `run-manifest.json` from actual outputs
+- `simulate_multi_agent_run.py` — simulates a multi-agent run and invokes `check_quality_gate.py`
+- `run_workflow.py` — full pipeline launcher (validate → plan → quality → language → simulate → report)
+- `render_final_report.py` — renders `final-report.md` from a completed run directory
 
 ## Language governance
 `check_language_policy.py` verifies consistency between:

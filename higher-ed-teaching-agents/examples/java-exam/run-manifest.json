@@ -1,5 +1,5 @@
 {
-  "run_id": "RUN-JAVA-EXAM-END-TO-END-20260321T095241Z",
+  "run_id": "RUN-JAVA-EXAM-END-TO-END-20260321T194558Z-bb0d31ad",
   "workflow_id": "java-exam-end-to-end",
   "skills_used": [
     "pedagogical-mission-framer",
@@ -101,5 +101,5 @@
     }
   ],
   "status": "review",
-  "completed_at": "2026-03-21T09:52:41Z"
+  "completed_at": "2026-03-21T19:45:58Z"
 }

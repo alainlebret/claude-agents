@@ -28,12 +28,20 @@ All artifacts are automatically validated for coherence, language policy, and co
 
 ---
 
-## Requirements
+## Requirements and tests
 
 - **[Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview)** — Anthropic's AI coding assistant (`claude --version` to check)
 - **Python 3** — standard library only, no `pip install` needed
 
 > If you don't have Claude Code yet, see the [installation guide](https://docs.anthropic.com/en/docs/claude-code/getting-started).
+
+To run the test suite (requires `pytest`):
+
+```bash
+cd higher-ed-teaching-agents
+pip install pytest
+python3 -m pytest tests/ -v
+```
 
 ---
 
@@ -147,6 +155,7 @@ higher-ed-teaching-agents/
 ├── workflows/            # 16 workflows (WORKFLOW.md + workflow-spec.json each)
 ├── shared/               # Policies: language, grading, quality, reproducibility
 ├── tools/                # 9 Python validation tools (no external dependencies)
+├── tests/                # Automated test suite (238 tests: unit + integration)
 ├── examples/             # 5 complete examples + 5 illustrative examples
 ├── install.sh            # Installs /teaching and /enseignement commands
 ├── GETTING_STARTED.md    # Beginner guide (English)

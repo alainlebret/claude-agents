@@ -28,12 +28,20 @@ Tous les éléments sont automatiquement validés en cohérence, politique de la
 
 ---
 
-## Prérequis
+## Prérequis et tests
 
 - **[Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview)** — l'assistant IA d'Anthropic pour le terminal (`claude --version` pour vérifier)
 - **Python 3** — bibliothèque standard uniquement, aucune installation `pip` requise
 
 > Si vous n'avez pas encore Claude Code, consultez le [guide d'installation](https://docs.anthropic.com/en/docs/claude-code/getting-started).
+
+Pour exécuter la suite de tests (nécessite `pytest`) :
+
+```bash
+cd higher-ed-teaching-agents
+pip install pytest
+python3 -m pytest tests/ -v
+```
 
 ---
 
@@ -147,6 +155,7 @@ higher-ed-teaching-agents/
 ├── workflows/             # 16 pipelines (WORKFLOW.md + workflow-spec.json chacun)
 ├── shared/                # Politiques partagées : langue, barème, qualité, reproductibilité
 ├── tools/                 # 9 outils Python de validation (aucune dépendance externe)
+├── tests/                 # Suite de tests automatisés (238 tests : unitaires + intégration)
 ├── examples/              # 5 exemples complets + 5 exemples illustratifs
 ├── install.sh             # Installe les commandes /enseignement et /teaching
 ├── GETTING_STARTED.fr.md  # Guide débutant (français)
