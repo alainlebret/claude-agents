@@ -54,7 +54,8 @@ Any version ≥ 3.9 works. No packages to install — the validation tools use t
 
 **Option A — clone with git:**
 ```bash
-git clone https://github.com/alainlebret/claude-agents/higher-ed-teaching-agents ~/.claude/higher-ed-teaching-agents
+git clone https://github.com/alainlebret/claude-agents.git
+cd claude-agents/higher-ed-teaching-agents
 ```
 
 **Option B — download the archive from GitHub, then:**
@@ -467,7 +468,7 @@ Are you validating before publishing?
 
 ## 8. Running validation tools manually
 
-The 9 Python tools in `tools/` can be run independently for debugging or scripting.
+The 11 Python tools in `tools/` can be run independently for debugging or scripting.
 
 ### Validate a `mission.json`
 
@@ -518,7 +519,11 @@ With `--simulate-run-dir`, it then adds: simulate run --> render final report.
 | `check_language_policy.py` | Checks language policy compliance |
 | `simulate_multi_agent_run.py` | Creates an isolated run directory with logs |
 | `render_final_report.py` | Generates a human-readable `final-report.md` from a run directory |
+| `route_workflow.py` | Scores and selects the best workflow for a free-text request; emits `routing-decision.json` |
+| `check_academic_integrity.py` | Multi-signal similarity analysis across student submissions; emits cluster report |
 | `run_workflow.py` | Orchestrates all of the above in one command |
+
+`run_workflow.py` accepts `--request "your natural language request"` or `--request-file request.txt` to invoke `route_workflow.py` automatically and select the right workflow before running it.
 
 ---
 

@@ -40,7 +40,7 @@ Ta demande : \$ARGUMENTS
 
 Tu reçois une demande d'un enseignant (créer un examen, un TP, un cours, corriger des copies, etc.).
 Tu dois :
-1. Identifier le workflow adapté
+1. Exécuter d'abord \`workflow-router\` pour sélectionner le workflow cible
 2. Invoquer les skills dans l'ordre correct en lisant leurs \`SKILL.md\`
 3. Produire tous les artefacts dans le dossier de travail courant
 4. Lancer les outils de validation Python
@@ -50,16 +50,18 @@ Tu dois :
 
 ---
 
-## Workflows disponibles
+## Routage dynamique des workflows
 
-| Besoin | Chaîne de skills |
-|---|---|
-| Créer un examen | \`pedagogical-mission-framer\` → \`exam-and-assessment-designer\` → \`rubric-builder\` → \`scientific-and-pedagogical-auditor\` |
-| Créer un TP / lab | \`pedagogical-mission-framer\` → \`tp-lab-designer\` → \`rubric-builder\` → \`scientific-and-pedagogical-auditor\` |
-| Créer un cours | \`pedagogical-mission-framer\` → \`course-writer\` → \`scientific-and-pedagogical-auditor\` |
-| Créer un projet étudiant | \`pedagogical-mission-framer\` → \`project-fil-rouge-designer\` → \`rubric-builder\` → \`scientific-and-pedagogical-auditor\` |
-| Corriger des copies | \`rubric-builder\` → \`submission-evaluator\` → \`evaluation-and-quality-harness\` |
-| Remanier un cours | \`course-redesign-analyst\` → \`course-writer\` → \`scientific-and-pedagogical-auditor\` |
+Ne t'appuie jamais sur une table statique de chaînes.
+
+1. Lis tous les fichiers :
+\`\`\`
+$PROJECT_DIR/workflows/*/workflow-spec.json
+\`\`\`
+2. Exécute \`workflow-router\` en premier pour produire \`routing-decision.json\`.
+3. Sélectionne \`selected_workflow\` et applique son \`execution_order\`.
+4. N'ajoute les \`optional_skills\` que si leur trigger dans \`optional_extensions\` est satisfait.
+5. Si \`human_confirmation_required: true\`, pose une question de confirmation avant génération.
 
 ---
 
@@ -72,6 +74,11 @@ $PROJECT_DIR/skills/<nom-du-skill>/SKILL.md
 \`\`\`
 
 Applique exactement ce que le \`SKILL.md\` prescrit : entrées attendues, format de sortie, règles.
+
+Pour le routage initial, lis :
+\`\`\`
+$PROJECT_DIR/skills/workflow-router/SKILL.md
+\`\`\`
 
 ---
 
@@ -122,7 +129,7 @@ Si la demande ne précise pas le niveau, la durée, ou le public cible,
 
 ## Début
 
-Analyse la demande ci-dessus, identifie le workflow, et commence.
+Analyse la demande ci-dessus, exécute le routage dynamique, puis commence.
 TEMPLATE
 
 # Générer aussi la commande anglaise /teaching
@@ -140,7 +147,7 @@ Request: \$ARGUMENTS
 
 You receive a request from an instructor (create an exam, a lab, a lecture, grade submissions, etc.).
 You must:
-1. Identify the appropriate workflow
+1. Run \`workflow-router\` first to select the target workflow
 2. Invoke skills in the correct order by reading their \`SKILL.md\` files
 3. Produce all artifacts in the current working directory
 4. Run the Python validation tools
@@ -150,16 +157,18 @@ You must:
 
 ---
 
-## Available workflows
+## Dynamic Workflow Routing
 
-| Need | Skill chain |
-|---|---|
-| Create an exam | \`pedagogical-mission-framer\` → \`exam-and-assessment-designer\` → \`rubric-builder\` → \`scientific-and-pedagogical-auditor\` |
-| Create a lab session | \`pedagogical-mission-framer\` → \`tp-lab-designer\` → \`rubric-builder\` → \`scientific-and-pedagogical-auditor\` |
-| Create a lecture course | \`pedagogical-mission-framer\` → \`course-writer\` → \`scientific-and-pedagogical-auditor\` |
-| Create a student project | \`pedagogical-mission-framer\` → \`project-fil-rouge-designer\` → \`rubric-builder\` → \`scientific-and-pedagogical-auditor\` |
-| Grade submissions | \`rubric-builder\` → \`submission-evaluator\` → \`evaluation-and-quality-harness\` |
-| Redesign a course | \`course-redesign-analyst\` → \`course-writer\` → \`scientific-and-pedagogical-auditor\` |
+Never rely on a static chain table.
+
+1. Read all files under:
+\`\`\`
+$PROJECT_DIR/workflows/*/workflow-spec.json
+\`\`\`
+2. Run \`workflow-router\` first and produce \`routing-decision.json\`.
+3. Select \`selected_workflow\` and apply its \`execution_order\`.
+4. Add \`optional_skills\` only when their trigger in \`optional_extensions\` is satisfied.
+5. If \`human_confirmation_required: true\`, ask for confirmation before generation.
 
 ---
 
@@ -172,6 +181,11 @@ $PROJECT_DIR/skills/<skill-name>/SKILL.md
 \`\`\`
 
 Apply exactly what the \`SKILL.md\` prescribes: expected inputs, output format, rules.
+
+For initial routing, read:
+\`\`\`
+$PROJECT_DIR/skills/workflow-router/SKILL.md
+\`\`\`
 
 ---
 
@@ -222,7 +236,7 @@ If the request does not specify the level, duration, or target audience,
 
 ## Begin
 
-Analyse the request above, identify the workflow, and start.
+Analyse the request above, run dynamic routing, and start.
 TEMPLATE_EN
 
 echo ""

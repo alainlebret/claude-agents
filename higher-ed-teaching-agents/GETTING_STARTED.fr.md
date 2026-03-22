@@ -54,7 +54,8 @@ Toute version >= 3.9 convient. Aucun paquet à installer — les outils de valid
 
 **Option A — cloner avec Git :**
 ```bash
-git clone https://github.com/alainlebret/claude-agents/higher-ed-teaching-agents ~/.claude/higher-ed-teaching-agents
+git clone https://github.com/alainlebret/claude-agents.git
+cd claude-agents/higher-ed-teaching-agents
 ```
 
 **Option B — télécharger l'archive depuis GitHub, puis :**
@@ -469,7 +470,7 @@ Vous validez avant de publier ?
 
 ## 8. Lancer les outils de validation manuellement
 
-Les 9 outils Python du dossier `tools/` peuvent être lancés indépendamment pour déboguer ou scripter.
+Les 11 outils Python du dossier `tools/` peuvent être lancés indépendamment pour déboguer ou scripter.
 
 ### Valider un `mission.json`
 
@@ -520,7 +521,11 @@ Avec `--simulate-run-dir`, il ajoute ensuite : simulation du run --> rapport fin
 | `check_language_policy.py` | Vérifie la conformité à la politique de langue |
 | `simulate_multi_agent_run.py` | Crée un dossier d'exécution isolé avec journaux |
 | `render_final_report.py` | Génère un `final-report.md` lisible à partir d'un dossier d'exécution |
+| `route_workflow.py` | Score et sélectionne le meilleur pipeline pour une demande en texte libre ; émet `routing-decision.json` |
+| `check_academic_integrity.py` | Analyse de similarité multi-signal entre copies étudiantes ; émet un rapport de clusters |
 | `run_workflow.py` | Orchestre tous les outils ci-dessus en une seule commande |
+
+`run_workflow.py` accepte `--request "votre demande en texte libre"` ou `--request-file demande.txt` pour invoquer `route_workflow.py` automatiquement et sélectionner le bon pipeline avant de l'exécuter.
 
 ---
 

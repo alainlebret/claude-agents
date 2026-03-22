@@ -17,7 +17,10 @@
     "pedagogical-figure-designer",
     "domain-context-scenario-builder",
     "language-and-terminology-governor",
-    "orchestration-policy-enforcer"
+    "orchestration-policy-enforcer",
+    "workflow-router",
+    "cost-time-optimizer",
+    "semantic-consistency-auditor"
   ],
   "execution_order": [
     "pedagogical-mission-framer",
@@ -32,7 +35,10 @@
     "pedagogical-figure-designer": "Run after course-writer to replace or create figures flagged in the audit.",
     "domain-context-scenario-builder": "Run after course-writer to re-embed examples in a more relevant domain.",
     "language-and-terminology-governor": "Run as first step when language_mode is 'primary-with-secondary-companions'.",
-    "orchestration-policy-enforcer": "Run as last step to verify all policy requirements are met."
+    "orchestration-policy-enforcer": "Run as last step to verify all policy requirements are met.",
+    "workflow-router": "Run as orchestration pre-step when multiple workflows could match the request; emit routing-decision.json before execution.",
+    "cost-time-optimizer": "Run after workflow selection and before heavy generation when latency/token budget constraints are explicit.",
+    "semantic-consistency-auditor": "Run after core artifacts are generated to verify mission/statement/rubric/notes semantic alignment before final validation."
   },
   "artifacts_expected": [
     "mission.json",

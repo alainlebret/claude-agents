@@ -17,7 +17,11 @@
     "domain-context-scenario-builder",
     "dataset-and-input-factory",
     "pedagogical-figure-designer",
-    "orchestration-policy-enforcer"
+    "orchestration-policy-enforcer",
+    "workflow-router",
+    "cost-time-optimizer",
+    "semantic-consistency-auditor",
+    "regression-benchmark-orchestrator"
   ],
   "execution_order": [
     "pedagogical-mission-framer",
@@ -84,5 +88,11 @@
     "must_reject_mixed_language_outputs": true,
     "must_apply_terminology_glossary": true,
     "must_emit_language_report": true
+  },
+  "optional_extensions": {
+    "workflow-router": "Run as orchestration pre-step when multiple workflows could match the request; emit routing-decision.json before execution.",
+    "cost-time-optimizer": "Run after workflow selection and before heavy generation when latency/token budget constraints are explicit.",
+    "semantic-consistency-auditor": "Run after core artifacts are generated to verify mission/statement/rubric/notes semantic alignment before final validation.",
+    "regression-benchmark-orchestrator": "Run when comparing model/prompt/tooling revisions to detect drift in quality, grading stability, and runtime cost."
   }
 }

@@ -1,13 +1,68 @@
 {
-  "benchmark": "python-tp-correction-stability",
+  "benchmark": "benchmark-python-tp-correction-001",
+  "workflow": "python-tp-correction-end-to-end",
+  "runs_checked": 3,
   "reference_scores": {
     "student-01": 18,
-    "student-02": 11,
-    "student-03": 6
+    "student-02": 10,
+    "student-03": 3
   },
-  "runs_checked": 3,
-  "max_delta": 1,
-  "ranking_changes": 2,
-  "accepted_threshold": 1,
-  "status": "review"
+  "reference_ranking": [
+    "student-01",
+    "student-02",
+    "student-03"
+  ],
+  "max_score_delta": 1,
+  "score_delta_threshold": 2,
+  "ranking_inversions": 0,
+  "ranking_inversions_threshold": 0,
+  "per_run": [
+    {
+      "run": 1,
+      "scores": {
+        "student-01": 18,
+        "student-02": 10,
+        "student-03": 3
+      },
+      "ranking": [
+        "student-01",
+        "student-02",
+        "student-03"
+      ],
+      "max_delta_vs_reference": 0,
+      "ranking_differs": false
+    },
+    {
+      "run": 2,
+      "scores": {
+        "student-01": 18,
+        "student-02": 10,
+        "student-03": 3
+      },
+      "ranking": [
+        "student-01",
+        "student-02",
+        "student-03"
+      ],
+      "max_delta_vs_reference": 0,
+      "ranking_differs": false
+    },
+    {
+      "run": 3,
+      "scores": {
+        "student-01": 18,
+        "student-02": 9,
+        "student-03": 3
+      },
+      "ranking": [
+        "student-01",
+        "student-02",
+        "student-03"
+      ],
+      "max_delta_vs_reference": 1,
+      "ranking_differs": false
+    }
+  ],
+  "status": "pass",
+  "interpretation": "All runs within thresholds — grading is stable."
 }

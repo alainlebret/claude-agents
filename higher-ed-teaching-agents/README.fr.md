@@ -14,13 +14,16 @@ Rédiger un examen rigoureux prend des heures : concevoir les questions, constru
 
 ## Ce que vous obtenez
 
-Une seule commande `/enseignement` dans Claude Code qui pilote 19 agents spécialisés à travers 16 pipelines :
+Une seule commande `/enseignement` dans Claude Code qui pilote 28 agents spécialisés à travers 16 pipelines :
 
 | Vous dites | Claude produit |
 |---|---|
 | "Crée un examen L3 sur les appels système POSIX, 2h" | Énoncé, barème, corrigé, solution de référence, tests, rapport qualité |
 | "Conçois un TP Python sur le parsing de logs, 3 semaines" | Sujet, jeux de données, solution de référence, oracle de correction, barème |
 | "Corrige ces copies d'étudiants" | Fichiers de preuves par étudiant, notes, audit d'équité |
+| "Vérifie ces copies pour le plagiat" | Clusters de similarité, preuves forensiques par paire, garde-fou sans pénalité automatique |
+| "Génère un retour personnalisé pour chaque étudiant" | Commentaires adaptatifs par étudiant calibrés sur la note et les erreurs |
+| "Exporte cet examen vers Moodle" | Paquetage compatible LMS prêt à importer |
 | "Crée un cours de programmation système Unix complet, niveau M1, 30h" | Plan de cours, notes de séance, TP, projet, examen, barèmes |
 | "Remanie ce vieux cours — voici les problèmes" | Rapport d'audit, contenu révisé, barèmes mis à jour |
 
@@ -49,10 +52,10 @@ python3 -m pytest tests/ -v
 
 ```bash
 # 1. Cloner le projet
-git clone https://github.com/alainlebret/claude-agents/higher-ed-teaching-agents ~/.claude/higher-ed-teaching-agents
+git clone https://github.com/alainlebret/claude-agents.git
+cd claude-agents/higher-ed-teaching-agents
 
 # 2. Installer la commande /enseignement (une seule fois)
-cd ~/.claude/higher-ed-teaching-agents
 bash install.sh
 
 # 3. Créer un dossier de travail pour votre cours ou examen
@@ -151,11 +154,11 @@ Appliquée automatiquement. Le public principal est francophone ; tous les élé
 ```
 higher-ed-teaching-agents/
 ├── orchestrator/          # Compétence d'entrée chargée par /enseignement
-├── skills/                # 19 compétences Claude spécialisées (un SKILL.md chacune)
+├── skills/                # 28 compétences Claude spécialisées (un SKILL.md chacune)
 ├── workflows/             # 16 pipelines (WORKFLOW.md + workflow-spec.json chacun)
 ├── shared/                # Politiques partagées : langue, barème, qualité, reproductibilité
-├── tools/                 # 9 outils Python de validation (aucune dépendance externe)
-├── tests/                 # Suite de tests automatisés (238 tests : unitaires + intégration)
+├── tools/                 # 11 outils locaux d'orchestration/validation (aucune dépendance externe)
+├── tests/                 # Suite de tests automatisés (305 tests : unitaires + intégration)
 ├── examples/              # 5 exemples complets + 5 exemples illustratifs
 ├── install.sh             # Installe les commandes /enseignement et /teaching
 ├── GETTING_STARTED.fr.md  # Guide débutant (français)

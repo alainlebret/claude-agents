@@ -1,0 +1,63 @@
+{
+  "request_summary": "Create an M1 Java machine exam, 2h",
+  "candidate_workflows": [
+    {
+      "workflow_id": "java-exam-end-to-end",
+      "score": 14,
+      "reasons": [
+        "token-overlap:create,exam,java,machine",
+        "keyword:java"
+      ]
+    },
+    {
+      "workflow_id": "create-exam",
+      "score": 8,
+      "reasons": [
+        "token-overlap:exam,machine",
+        "keyword:exam",
+        "intent:create:create",
+        "penalty:generic-vs-specialized-exam"
+      ]
+    },
+    {
+      "workflow_id": "validate-exam-production",
+      "score": 8,
+      "reasons": [
+        "token-overlap:exam",
+        "keyword:exam"
+      ]
+    },
+    {
+      "workflow_id": "c-posix-exam-end-to-end",
+      "score": 6,
+      "reasons": [
+        "token-overlap:create,exam,machine"
+      ]
+    },
+    {
+      "workflow_id": "cpp-exam-end-to-end",
+      "score": 6,
+      "reasons": [
+        "token-overlap:create,exam,machine"
+      ]
+    }
+  ],
+  "selected_workflow": "java-exam-end-to-end",
+  "selected_reason": "token-overlap:create,exam,java,machine; keyword:java",
+  "confidence": "medium",
+  "required_skills": [
+    "pedagogical-mission-framer",
+    "exam-and-assessment-designer",
+    "rubric-builder",
+    "reference-code-engineer",
+    "test-and-oracle-builder",
+    "scientific-and-pedagogical-auditor",
+    "evaluation-and-quality-harness"
+  ],
+  "optional_skills_selected": [],
+  "skip_conditions_applied": [
+    "pedagogical-mission-framer"
+  ],
+  "human_confirmation_required": false,
+  "fallback_workflow": "create-exam"
+}

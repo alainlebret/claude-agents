@@ -1,7 +1,8 @@
 import json
+import subprocess
 import pytest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from check_quality_gate import eval_typed_gate, check_artifacts, main
 
@@ -282,3 +283,83 @@ def test_report_written_even_on_fail(tmp_path):
     ])
     run_main(tmp_path, plan_file)
     assert (tmp_path / "quality-report.json").exists()
+
+
+# ---------------------------------------------------------------------------
+# command_exit_zero gate
+# ---------------------------------------------------------------------------
+
+def _cmd_gate(cmd, cwd=".", timeout_sec=10):
+    return {"type": "command_exit_zero", "params": {"cmd": cmd, "cwd": cwd, "timeout_sec": timeout_sec}}
+
+
+def test_command_exit_zero_pass(tmp_path):
+    mock_result = MagicMock()
+    mock_result.returncode = 0
+    with patch("check_quality_gate.subprocess.run", return_value=mock_result):
+        status, note = eval_typed_gate(tmp_path, _cmd_gate(["javac", "-d", ".", "Main.java"]))
+    assert status == "pass"
+
+
+def test_command_exit_zero_nonzero_returncode_fails(tmp_path):
+    mock_result = MagicMock()
+    mock_result.returncode = 1
+    with patch("check_quality_gate.subprocess.run", return_value=mock_result):
+        status, note = eval_typed_gate(tmp_path, _cmd_gate(["javac", "-d", ".", "Main.java"]))
+    assert status == "fail"
+    assert "failed" in note.lower()
+
+
+def test_command_exit_zero_policy_rejects_disallowed_binary(tmp_path):
+    status, note = eval_typed_gate(tmp_path, _cmd_gate(["rm", "-rf", "."]))
+    assert status == "fail"
+    assert "policy" in note.lower()
+
+
+def test_command_exit_zero_policy_rejects_path_executable(tmp_path):
+    status, note = eval_typed_gate(tmp_path, _cmd_gate(["./run.sh"]))
+    assert status == "fail"
+    assert "policy" in note.lower()
+
+
+def test_command_exit_zero_timeout_fails(tmp_path):
+    with patch(
+        "check_quality_gate.subprocess.run",
+        side_effect=subprocess.TimeoutExpired(cmd=["javac", "-d", ".", "x.java"], timeout=1),
+    ):
+        status, note = eval_typed_gate(tmp_path, _cmd_gate(["javac", "-d", ".", "x.java"], timeout_sec=1))
+    assert status == "fail"
+    assert "timed out" in note.lower()
+
+
+def test_command_exit_zero_missing_cwd_fails(tmp_path):
+    status, note = eval_typed_gate(tmp_path, _cmd_gate(["cargo", "build"], cwd="nonexistent/"))
+    assert status == "fail"
+    assert "missing" in note.lower()
+
+
+def test_command_exit_zero_exceeds_max_timeout_fails(tmp_path):
+    status, note = eval_typed_gate(tmp_path, _cmd_gate(["cargo", "build"], timeout_sec=9999))
+    assert status == "fail"
+    assert "timeout" in note.lower()
+
+
+def test_command_exit_zero_empty_cmd_is_review(tmp_path):
+    status, _ = eval_typed_gate(tmp_path, _cmd_gate([]))
+    assert status == "review"
+
+
+def test_command_exit_zero_cargo_build_allowed(tmp_path):
+    mock_result = MagicMock()
+    mock_result.returncode = 0
+    with patch("check_quality_gate.subprocess.run", return_value=mock_result):
+        status, _ = eval_typed_gate(tmp_path, _cmd_gate(["cargo", "build"]))
+    assert status == "pass"
+
+
+def test_command_exit_zero_cmake_build_allowed(tmp_path):
+    mock_result = MagicMock()
+    mock_result.returncode = 0
+    with patch("check_quality_gate.subprocess.run", return_value=mock_result):
+        status, _ = eval_typed_gate(tmp_path, _cmd_gate(["cmake", "--build", "build/"]))
+    assert status == "pass"

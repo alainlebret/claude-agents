@@ -10,14 +10,24 @@
     "scientific-and-pedagogical-auditor"
   ],
   "optional_skills": [
-    "orchestration-policy-enforcer"
+    "orchestration-policy-enforcer",
+    "workflow-router",
+    "cost-time-optimizer",
+    "semantic-consistency-auditor",
+    "regression-benchmark-orchestrator",
+    "ci-release-maintainer"
   ],
   "execution_order": [
     "evaluation-and-quality-harness",
     "scientific-and-pedagogical-auditor"
   ],
   "optional_extensions": {
-    "orchestration-policy-enforcer": "Run as last step to verify all policy requirements are met."
+    "orchestration-policy-enforcer": "Run as last step to verify all policy requirements are met.",
+    "workflow-router": "Run as orchestration pre-step when multiple workflows could match the request; emit routing-decision.json before execution.",
+    "cost-time-optimizer": "Run after workflow selection and before heavy generation when latency/token budget constraints are explicit.",
+    "semantic-consistency-auditor": "Run after core artifacts are generated to verify mission/statement/rubric/notes semantic alignment before final validation.",
+    "regression-benchmark-orchestrator": "Run when comparing model/prompt/tooling revisions to detect drift in quality, grading stability, and runtime cost.",
+    "ci-release-maintainer": "Run in release or repository-maintenance contexts to verify readiness, compatibility notes, and quality automation status."
   },
   "artifacts_expected": [
     "mission.json",
@@ -85,6 +95,7 @@
     "must_follow_mission_language": false,
     "must_reject_mixed_language_outputs": false,
     "must_apply_terminology_glossary": false,
-    "must_emit_language_report": false
+    "must_emit_language_report": false,
+    "language_report_rationale": "Benchmark outputs are numerical stability metrics (score deltas, ranking deltas, run traces). They contain no prose body to classify, so check_language_policy.py cannot produce a meaningful report. All language constraints are relaxed: the grading stability signal is independent of the artifact language."
   }
 }

@@ -13,7 +13,9 @@
     "course-writer",
     "tp-lab-designer",
     "exam-and-assessment-designer",
-    "orchestration-policy-enforcer"
+    "orchestration-policy-enforcer",
+    "workflow-router",
+    "cost-time-optimizer"
   ],
   "execution_order": [
     "pedagogical-figure-designer",
@@ -24,7 +26,9 @@
     "course-writer": "Run before pedagogical-figure-designer when lecture content must be produced first to identify needed figures.",
     "tp-lab-designer": "Run before pedagogical-figure-designer when lab content must be produced first.",
     "exam-and-assessment-designer": "Run before pedagogical-figure-designer when exam content must be produced first.",
-    "orchestration-policy-enforcer": "Run as last step to verify all policy requirements are met."
+    "orchestration-policy-enforcer": "Run as last step to verify all policy requirements are met.",
+    "workflow-router": "Run as orchestration pre-step when multiple workflows could match the request; emit routing-decision.json before execution.",
+    "cost-time-optimizer": "Run after workflow selection and before heavy generation when latency/token budget constraints are explicit."
   },
   "artifacts_expected": [
     "mission.json",
@@ -84,7 +88,8 @@
     "must_follow_mission_language": true,
     "must_reject_mixed_language_outputs": true,
     "must_apply_terminology_glossary": true,
-    "must_emit_language_report": false
+    "must_emit_language_report": false,
+    "language_report_rationale": "Figures are language-agnostic visual artifacts (SVG, TikZ, PlantUML, ASCII). They carry no prose body to classify, so check_language_policy.py cannot produce a meaningful report. Captions and labels must still respect mission_language but are verified by the auditor via manual_attestation gates QG3 and QG4."
   },
   "skip_conditions": {
     "pedagogical-mission-framer": "Skip if mission.json already exists, passes validate_mission.py, and target medium is clear."

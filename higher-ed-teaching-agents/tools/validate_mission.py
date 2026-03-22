@@ -105,6 +105,10 @@ def validate(mission_path: Path):
         if mission.get(canonical) in (None, "", [], {}) and mission.get(alias) in (None, "", [], {}):
             error(errors,
                 f"Required field '{canonical}' (or its alias '{alias}') is missing or empty.")
+        elif canonical in mission and alias in mission:
+            warning(warnings,
+                f"Fields '{canonical}' and '{alias}' are both present. "
+                f"'{alias}' is a deprecated alias — remove it and keep only '{canonical}'.")
         elif canonical not in mission and alias in mission:
             warning(warnings,
                 f"Field '{alias}' is a deprecated alias for '{canonical}'. "
@@ -130,6 +134,10 @@ def validate(mission_path: Path):
             f"Standard values: {', '.join(sorted(VALID_EVAL_MODES))}.")
 
     # learning_outcomes (or its alias 'learning_objectives')
+    if mission.get("learning_outcomes") and mission.get("learning_objectives"):
+        warning(warnings,
+            "Both 'learning_outcomes' and 'learning_objectives' are present. "
+            "Remove 'learning_objectives' (deprecated alias) and keep only 'learning_outcomes'.")
     outcomes = mission.get("learning_outcomes") or mission.get("learning_objectives")
     if isinstance(outcomes, list):
         check_learning_outcomes(outcomes, errors, warnings)

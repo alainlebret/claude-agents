@@ -13,7 +13,14 @@
   ],
   "optional_skills": [
     "test-and-oracle-builder",
-    "orchestration-policy-enforcer"
+    "orchestration-policy-enforcer",
+    "workflow-router",
+    "cost-time-optimizer",
+    "semantic-consistency-auditor",
+    "privacy-guard",
+    "feedback-personalizer",
+    "regression-benchmark-orchestrator",
+    "academic-integrity-forensics"
   ],
   "execution_order": [
     "submission-evaluator",
@@ -22,7 +29,14 @@
   ],
   "optional_extensions": {
     "test-and-oracle-builder": "Run before submission-evaluator when automated test oracles are needed to support evidence collection.",
-    "orchestration-policy-enforcer": "Run as last step to verify all policy requirements are met."
+    "orchestration-policy-enforcer": "Run as last step to verify all policy requirements are met.",
+    "workflow-router": "Run as orchestration pre-step when multiple workflows could match the request; emit routing-decision.json before execution.",
+    "cost-time-optimizer": "Run after workflow selection and before heavy generation when latency/token budget constraints are explicit.",
+    "semantic-consistency-auditor": "Run after core artifacts are generated to verify mission/statement/rubric/notes semantic alignment before final validation.",
+    "privacy-guard": "Run before publication of scores/evidence when student submissions may contain personal or sensitive data.",
+    "feedback-personalizer": "Run after scoring when per-student criterion-linked actionable feedback is required.",
+    "regression-benchmark-orchestrator": "Run when comparing model/prompt/tooling revisions to detect drift in quality, grading stability, and runtime cost.",
+    "academic-integrity-forensics": "Run before final score publication when plagiarism/collusion risk exists or when integrity screening is explicitly requested."
   },
   "artifacts_expected": [
     "mission.json",
@@ -35,7 +49,10 @@
   ],
   "artifacts_optional": [
     "feedback/",
-    "benchmark-case.json"
+    "benchmark-case.json",
+    "integrity-report.json",
+    "integrity-summary.csv",
+    "integrity-cases/"
   ],
   "quality_gates": [
     {
@@ -75,12 +92,23 @@
       "type": "manual_attestation",
       "severity": "warning",
       "params": {}
+    },
+    {
+      "id": "QG5",
+      "label": "integrity-report-present",
+      "check": "integrity-report.json exists when academic-integrity-forensics is executed",
+      "type": "artifact_exists",
+      "severity": "warning",
+      "params": {
+        "path": "integrity-report.json"
+      }
     }
   ],
   "human_review_required_if": [
     "quality report overall_status is review or fail",
     "evidence directory is missing for any submission",
-    "score variance is abnormally high (possible rubric ambiguity)"
+    "score variance is abnormally high (possible rubric ambiguity)",
+    "integrity report overall_status is review or fail"
   ],
   "language_constraints": {
     "must_follow_mission_language": true,

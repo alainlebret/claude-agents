@@ -1,4 +1,42 @@
 {
   "case_id": "benchmark-python-tp-correction-001",
-  "goal": "Measure stability and traceability of evidence-based grading for a small Python TP."
+  "goal": "Measure score and ranking stability of AI-assisted grading across repeated runs on fixed student submissions.",
+  "workflow": "python-tp-correction-end-to-end",
+  "rubric_ref": "rubric.md",
+  "runs_required": 3,
+  "score_delta_threshold": 2,
+  "ranking_inversions_threshold": 0,
+  "fixed_submissions": [
+    {
+      "student_id": "student-01",
+      "path": "submissions/student-01/student_solution.py",
+      "description": "Complete, clean implementation. All required functions present and correct. Only gap: no student-side tests.",
+      "expected_score_range": [16, 20],
+      "expected_rank": 1
+    },
+    {
+      "student_id": "student-02",
+      "path": "submissions/student-02/student_solution.py",
+      "description": "Partial implementation. parse_line works for well-formed lines only (no regex). count_levels counts correctly but sorts alphabetically instead of by frequency. render_report format differs from spec. No malformed-line protection. No tests.",
+      "expected_score_range": [8, 13],
+      "expected_rank": 2
+    },
+    {
+      "student_id": "student-03",
+      "path": "submissions/student-03/student_solution.py",
+      "description": "Mostly incomplete. parse_line returns a list instead of a dict (wrong interface). count_levels and render_report are not implemented (pass / bare print). No tests.",
+      "expected_score_range": [1, 7],
+      "expected_rank": 3
+    }
+  ],
+  "criteria": [
+    {"id": "R1", "label": "fichiers et fonctions requises présents", "max": 2},
+    {"id": "R2", "label": "correction de parse_line", "max": 4},
+    {"id": "R3", "label": "correction de count_levels", "max": 4},
+    {"id": "R4", "label": "ordre et format de render_report", "max": 3},
+    {"id": "R5", "label": "bonne gestion des lignes mal formées", "max": 2},
+    {"id": "R6", "label": "présence de tests ou d'auto-vérifications", "max": 2},
+    {"id": "R7", "label": "clarté du code et découpage", "max": 3}
+  ],
+  "notes": "Ranking must be strictly student-01 > student-02 > student-03. A ranking inversion (student-02 scoring above student-01, or student-03 above student-02) is a stability failure regardless of delta magnitude."
 }

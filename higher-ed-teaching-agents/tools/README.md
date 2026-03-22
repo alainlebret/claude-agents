@@ -10,8 +10,31 @@ These scripts provide a disciplined launcher layer and a simulated multi-agent r
 - `check_language_policy.py` — verifies language consistency across artifacts
 - `finalize_run.py` — produces `run-manifest.json` from actual outputs
 - `simulate_multi_agent_run.py` — simulates a multi-agent run and invokes `check_quality_gate.py`
-- `run_workflow.py` — full pipeline launcher (validate → plan → quality → language → simulate → report)
+- `run_workflow.py` — full pipeline launcher (route(optional) → validate → plan → quality → language → simulate → report)
 - `render_final_report.py` — renders `final-report.md` from a completed run directory
+- `route_workflow.py` — deterministic workflow router that ranks workflow specs and emits `routing-decision.json`
+- `check_academic_integrity.py` — detects suspicious similarity/collusion patterns and emits `integrity-report.json` + evidence cases
+
+## Workflow routing
+`route_workflow.py` chooses one workflow from `workflows/*/workflow-spec.json` using deterministic scoring over request text + workflow metadata.
+
+Example:
+
+```bash
+python3 tools/route_workflow.py \
+  --request "Create an M1 Java machine exam, 2h" \
+  --workflows-root workflows \
+  --mission ./mission.json \
+  --output ./routing-decision.json
+```
+
+`run_workflow.py` can route automatically when you pass a request:
+
+```bash
+python3 tools/run_workflow.py \
+  --request "Create an M1 Java machine exam, 2h" \
+  --example ./examples/java-exam
+```
 
 ## Language governance
 `check_language_policy.py` verifies consistency between:

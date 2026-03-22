@@ -14,13 +14,16 @@ Writing a rigorous exam takes hours: designing questions, building a rubric, wri
 
 ## What you get
 
-A single `/teaching` command inside Claude Code that drives 19 specialist AI agents across 16 workflows:
+A single `/teaching` command inside Claude Code that drives 28 specialist AI agents across 16 workflows:
 
 | You say | Claude produces |
 |---|---|
 | "Create an L3 exam on POSIX system calls, 2h" | Statement, rubric, teacher notes, reference solution, tests, quality report |
 | "Design a Python lab on log parsing, 3 weeks" | Lab spec, datasets, reference solution, test oracle, grading rubric |
 | "Grade these student submissions" | Per-student evidence files, scores, audit of fairness |
+| "Check these submissions for plagiarism" | Similarity clusters, forensic evidence per pair, no-auto-penalty guardrail |
+| "Generate personalized feedback for each student" | Per-student adaptive comments calibrated to their score and errors |
+| "Export this exam to Moodle" | LMS-compatible package ready to import |
 | "Create a full OS course, M1 level, 30h" | Course plan, session notes, labs, project spec, exam, rubrics |
 | "Redesign this old course — here are the problems" | Audit report, revised content, updated rubrics |
 
@@ -49,10 +52,10 @@ python3 -m pytest tests/ -v
 
 ```bash
 # 1. Clone the project
-git clone https://github.com/alainlebret/claude-agents/higher-ed-teaching-agents ~/.claude/higher-ed-teaching-agents
+git clone https://github.com/alainlebret/claude-agents.git
+cd claude-agents/higher-ed-teaching-agents
 
 # 2. Install the /teaching command (run once)
-cd ~/.claude/higher-ed-teaching-agents
 bash install.sh
 
 # 3. Create a working folder for your course or exam
@@ -151,11 +154,11 @@ Automatically enforced. The primary audience is French-speaking; all code is in 
 ```
 higher-ed-teaching-agents/
 ├── orchestrator/         # Entry-point skill loaded by /teaching
-├── skills/               # 19 specialist Claude skills (one SKILL.md each)
+├── skills/               # 28 specialist Claude skills (one SKILL.md each)
 ├── workflows/            # 16 workflows (WORKFLOW.md + workflow-spec.json each)
 ├── shared/               # Policies: language, grading, quality, reproducibility
-├── tools/                # 9 Python validation tools (no external dependencies)
-├── tests/                # Automated test suite (238 tests: unit + integration)
+├── tools/                # 11 local orchestration/validation tools (no external dependencies)
+├── tests/                # Automated test suite (305 tests: unit + integration)
 ├── examples/             # 5 complete examples + 5 illustrative examples
 ├── install.sh            # Installs /teaching and /enseignement commands
 ├── GETTING_STARTED.md    # Beginner guide (English)

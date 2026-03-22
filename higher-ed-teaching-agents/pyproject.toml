@@ -1,6 +1,10 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["tools"]
+markers = [
+    "unit: pure unit tests with no filesystem or subprocess side effects",
+    "integration: tests that use tmp_path, subprocess mocks, or real file I/O",
+]
 
 [tool.pyright]
 pythonPath = "tools"

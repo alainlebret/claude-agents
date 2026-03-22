@@ -12,7 +12,12 @@
   ],
   "optional_skills": [
     "language-and-terminology-governor",
-    "evaluation-and-quality-harness"
+    "evaluation-and-quality-harness",
+    "workflow-router",
+    "cost-time-optimizer",
+    "semantic-consistency-auditor",
+    "lms-exporter",
+    "ci-release-maintainer"
   ],
   "execution_order": [
     "scientific-and-pedagogical-auditor",
@@ -20,7 +25,12 @@
   ],
   "optional_extensions": {
     "language-and-terminology-governor": "Run before scientific-and-pedagogical-auditor when language_mode is 'primary-with-secondary-companions' to check terminology drift.",
-    "evaluation-and-quality-harness": "Run after scientific-and-pedagogical-auditor to programmatically verify reference solution and test suite consistency."
+    "evaluation-and-quality-harness": "Run after scientific-and-pedagogical-auditor to programmatically verify reference solution and test suite consistency.",
+    "workflow-router": "Run as orchestration pre-step when multiple workflows could match the request; emit routing-decision.json before execution.",
+    "cost-time-optimizer": "Run after workflow selection and before heavy generation when latency/token budget constraints are explicit.",
+    "semantic-consistency-auditor": "Run after core artifacts are generated to verify mission/statement/rubric/notes semantic alignment before final validation.",
+    "lms-exporter": "Run after quality gates pass when artifacts must be imported into Moodle, Canvas, or institutional LMS pipelines.",
+    "ci-release-maintainer": "Run in release or repository-maintenance contexts to verify readiness, compatibility notes, and quality automation status."
   },
   "artifacts_expected": [
     "mission.json",
